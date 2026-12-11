@@ -1,0 +1,45 @@
+{
+  "pipeline_version": "1.0.0",
+  "input_file": "assets/data/quotes_seed.json",
+  "output_db": "assets/db/quotely_seed.db",
+  "total_input": 118,
+  "accepted": 118,
+  "skipped_duplicates": 0,
+  "rejected": 0,
+  "database_totals": {
+    "quotes": 118,
+    "quotes_fts": 118,
+    "categories": 15,
+    "authors": 36,
+    "sources": 20,
+    "licenses": 3
+  },
+  "distribution": {
+    "by_category": {
+      "courage": 9,
+      "creativity": 6,
+      "education": 9,
+      "friendship": 8,
+      "happiness": 6,
+      "leadership": 5,
+      "life": 9,
+      "literature": 10,
+      "love": 8,
+      "motivation": 10,
+      "patience": 9,
+      "philosophy": 7,
+      "science": 7,
+      "success": 6,
+      "wisdom": 9
+    },
+    "by_original_language": {
+      "ar": 41,
+      "en": 77
+    },
+    "by_attribution_status": {
+      "traditional": 13,
+      "verified": 105
+    }
+  },
+  "rejected_items": []
+}

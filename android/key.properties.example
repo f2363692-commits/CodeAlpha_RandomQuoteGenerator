@@ -1,0 +1,6 @@
+# Copy this template to `android/key.properties` (ignored by Git) when ready
+# to sign production release APKs. NEVER commit real passwords or keystores.
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=quotely
+storeFile=path/to/quotely-release.jks
