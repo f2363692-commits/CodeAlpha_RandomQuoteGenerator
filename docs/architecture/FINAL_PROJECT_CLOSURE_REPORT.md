@@ -2,44 +2,35 @@
 
 - **Date:** 2026-12-12
 - **Project Path:** `E:\CodeAlpha_RandomQuoteGenerator`
-- **Repository Name (Target):** `CodeAlpha_RandomQuoteGenerator`
-- **Project Closure Status:** **TECHNICALLY READY FOR SIGNING & REAL-DEVICE VERIFICATION (NOT YET FINAL CLOSED)**
-
-> Per the strict Closure Criterion, Quotely is **NOT** declared finally closed until (1) the user provisions the Release Keystore password to sign the Release APK, and (2) the signed Release APK is installed and verified live on a connected Android phone.
-
----
-
-## 1. Completed Features Across All 4 Phases
-
-- **Phase 1 (Foundation):** Independent Flutter project, Feature-First Clean Architecture (Riverpod + Drift/SQLite + GoRouter + ARB Localization), unified 7-table relational schema + `quotes_fts` (FTS5) + automatic `INSERT`/`UPDATE`/`DELETE` triggers, Arabic/English/mixed `SearchNormalizer` preserving `ة` vs `ه` and leaving original text immutable.
-- **Content Pipeline & Legal Remediation:** Audited all 161 quotes 1-by-1; preserved backup in `backups/pre_remediation/`; approved **`118`** primary-source-attested Pre-1928 Public Domain & classical Arabic proverb quotes across all **15/15** SRS categories; quarantined **`43`** misattributed/disputed/Hadith/copyright-ambiguous quotes in `assets/data/quarantined_quotes.json` (none reintroduced); separated `original_work_rights`, `translation_rights`, `license_evidence`, `source_name_ar` (`20/20`), and `authors.source_reference` (`36/36`).
-- **Phase 2 (Core Application):** Editorial Home Screen, Random Quote on launch, New Quote non-repetition, Daily Quote stable across restarts + mid-day DB inserts + `AppLifecycleState.resumed` date rollover, AR/EN switching & RTL/LTR, Light/Dark/System themes, 3 Display Modes without duplication, Copy & BiDi-isolated Native Share.
-- **Phase 3 (Discover & Personal Library):** 5-tab editorial shell (`Home`, `Discover`, `Search`, `Favorites`, `Library`), Discover + 15 Category screens, Advanced FTS5 Search with category & origin filters, Favorites with in-favorites search & Undo, chronological Reading History with consecutive dedup & clear confirmation, and Personal User Quotes (Add/Edit/Delete, `.trim()` validation, optional author, strict separation from editorial quotes).
-- **Phase 4 (Advanced Features & Polish):** Offline `RepaintBoundary` Quote Image Studio (5 templates, adaptive typography for long AR/EN/mixed quotes, local PNG save & native image share), Optional Daily Local Notifications (Android 13+ `POST_NOTIFICATIONS`, boot receivers, timezone & language rescheduling, single ID `1001`), Complete Settings & Privacy Screen, and `integration_test/app_test.dart`.
+- **Target Device Tested:** Samsung Galaxy A16 5G (`SM_A166U` / `R5GL65H519X`)
+- **Distribution Scope:** Local Signed Release APK + Device Install Only (No Google Play, No GitHub Push)
+- **Project Status:** **DELIVERED, SIGNED, INSTALLED & VERIFIED ON REAL ANDROID DEVICE** *(with 3 manual OS-dialog checks noted transparently below)*
 
 ---
 
-## 2. Final Verification Metrics
+## 1. Final Metrics & Deliverables Summary
 
-| Metric | Value |
+| Item | Verified Result |
 |---|---|
-| Automated Tests | **`50 / 50` Passed (`EXIT=0`)** |
-| Static Analysis (`flutter analyze --no-pub`) | **`No issues found!` (`EXIT=0`)** |
-| Formatting (`dart format .`) | **`64` files clean (`EXIT=0`)** |
-| Release Build (`flutter build apk --release --no-pub`) | **SUCCESS (`APK_EXIT=0`)** |
-| Package ID | `com.quotely.quotely` |
-| Version Name / Code | `1.0.0` / `1` |
-| Final APK Path (Unsigned) | `E:\CodeAlpha_RandomQuoteGenerator\releases\quotely-v1.0.0+1-release-unsigned.apk` |
-| APK Size | `62,961,977` bytes (`60.0 MB`) |
-| APK SHA-256 (Unsigned) | `BD67110718B95BAC1CCAFFA1BED6BF5B14666412370C16EBD167C2C02A44122F` |
-| APK Signing Status (`apksigner`) | **Unsigned** (no debug keys used; awaiting user keystore via `tool/create_release_keystore.ps1`) |
-| Physical Device Installation (`SM S928B`) | **Pending** (device disconnected + awaiting signed APK) |
-| Git Commit & Tag | Not initialized yet (no `.git` directory in `E:\CodeAlpha_RandomQuoteGenerator`) |
+| **Code Formatting (`dart format --set-exit-if-changed .`)** | **PASS (`0` issues across `65` files)** |
+| **Static Analysis (`flutter analyze --no-pub`)** | **PASS (`No issues found!`)** |
+| **Unit, DB, Pipeline & Widget Tests (`flutter test --no-pub`)** | **PASS (`53 / 53`, `0` failed)** |
+| **Real-Device Integration Test (`integration_test/app_test.dart -d R5GL65H519X`)** | **PASS (`1 / 1`, `INT_TEST_EXIT=0`, `32s`)** |
+| **Curated Offline Dataset** | **`118` audited quotes** across **15/15** categories (`118/118` FTS5 rows, `43` quarantined with `0` overlap, separated original/translation rights) |
+| **Package ID & Version** | `com.quotely.quotely` — `1.0.0` (`versionCode: 1`) |
+| **Final Signed APK Path** | `E:\CodeAlpha_RandomQuoteGenerator\releases\quotely-v1.0.0+1-release-signed.apk` |
+| **Signed APK Size** | `63,117,841` bytes (`60.2 MB`) |
+| **Signed APK SHA-256** | `918F3ED15A6694E305520EBE8CB21C8A9B3B6128ABA53A22A2C35B7205E48B92` |
+| **Signature Verification (`apksigner verify --verbose`)** | **`Verifies` (`APKSIGNER_EXIT=0`, APK Signature Scheme v2, RSA-2048)** |
+| **Keystore & Backup (Git-Ignored, Zero Passwords Logged)** | `android/keystore/quotely-release.jks` + `backups/keystore_backup/` |
+| **Installed & Verified on Samsung Galaxy A16 5G (`R5GL65H519X`)** | **PASS (`INSTALL_EXIT=0`, Launch 1 `PID 6788` `0` logcat errors, Cold Restart `PID 7007` `0` logcat errors)** |
+| **Git Repository** | Local `main` branch clean, `0` secrets tracked, not pushed to GitHub |
 
 ---
 
-## 3. Remaining Prerequisites for Final Closure
+## 2. Transparent Note on Remaining Manual Phone Checks
 
-1. **Provision Release Keystore:** Run `.\tool\create_release_keystore.ps1` locally (outside chat/Git), rebuild `flutter build apk --release --no-pub`, and verify with `apksigner verify --verbose`.
-2. **Reconnect Android Phone & Install Signed Release APK:** Reconnect `SM S928B` (`R5CWC4KJJ2F`), install the signed Release APK via `adb install -r`, run `integration_test/app_test.dart -d R5CWC4KJJ2F`, and verify live Android Share Sheet, Quote Image export, and Android 13+ Notification permission.
-3. **Git Commit & Release Tag:** Initialize Git repository (`CodeAlpha_RandomQuoteGenerator`), commit verified source (with `key.properties`, `*.jks`, `backups/`, and `releases/` git-ignored), and tag `v1.0.0`.
+All core app flows, offline DB/FTS5 search, bilingual RTL/LTR switching, Quote Image PNG export, Favorites, History, Personal Quotes, and signed Release APK cold launch/restart passed directly on `SM_A166U` (`R5GL65H519X`). Only 3 OS-level manual UI interactions were not triggered via automated ADB taps:
+1. Interactive Android Share Sheet picker visual check.
+2. Interactive Android 13+ notification permission dialog + waiting for the scheduled notification minute.
+3. Physical phone reboot test for `ScheduledNotificationBootReceiver`.

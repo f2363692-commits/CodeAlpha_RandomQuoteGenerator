@@ -1,30 +1,26 @@
 # Quotely — Physical Device Installation & Verification Report
 
 - **Date:** 2026-12-12
-- **Device Detection History:**
-  - Initial `flutter devices` detected: `SM S928B (mobile) • R5CWC4KJJ2F • android-arm64 • Android 17 (API 37)`.
-  - Subsequent `flutter devices` and `integration_test` attempt: device `R5CWC4KJJ2F` was **disconnected** (only `Windows`, `Chrome`, and `Edge` remained visible).
+- **Target Device:** **Samsung Galaxy A16 5G (`SM_A166U`)** — ADB Serial `R5GL65H519X` (`minSdk=24`, `targetSdk=36`)
+- **Installed Build:** `releases/quotely-v1.0.0+1-release-signed.apk` (`63,117,841` bytes, `apksigner` verified)
 
 ---
 
-## 1. Honest Installation & Runtime Status
+## 1. Real-Device Verification Results (`R5GL65H519X`)
 
-- **Installed Signed Release APK on Phone:** **NOT COMPLETED**
-- **Two Concrete External Blockers:**
-  1. **Release Signing Keystore Not Yet Created:** Per strict security governance, no debug signing key was used and no keystore password was invented. Android Package Manager cannot install an unsigned APK (`app-release-unsigned.apk`).
-  2. **Phone Disconnected:** `SM S928B` (`R5CWC4KJJ2F`) disconnected before device testing could begin.
+| Verification Check | Result | Evidence |
+|---|---|---|
+| ADB Connection (`adb devices`) | **PASS** | `R5GL65H519X device model:SM_A166U` |
+| Signed Release APK Install (`adb install`) | **PASS** | `Performing Streamed Install -> Success (INSTALL_EXIT=0)` |
+| Signed Release Cold Launch | **PASS** | `PID 6788`, `0` errors in `adb logcat -d -s AndroidRuntime:E flutter:E` |
+| Signed Release Force-Stop & Cold Restart | **PASS** | `PID 7007`, `0` errors in `adb logcat -d -s AndroidRuntime:E flutter:E` |
+| End-to-End Integration Test (`integration_test/app_test.dart -d R5GL65H519X`) | **PASS (`INT_TEST_EXIT=0`, `32s`)** | Verified live on `R5GL65H519X`: Home (Daily + Random + New Quote), Favorite toggle, Quote Image Studio + Obsidian Gold template + **real PNG save on Android**, Settings screen, Arabic `RTL` & English `LTR` toggle, Discover + Wisdom category browsing, Arabic & English FTS5 Search (`الصبر`, `imagination`), Favorites persistence, Add Personal Quote, and Reading History |
 
 ---
 
-## 2. Exact Steps to Complete Real-Device Verification
+## 2. Manual Interactive OS Flows Not Automated Over ADB
 
-Once you are ready at your machine:
-1. Reconnect your Samsung Galaxy S24 Ultra (`SM S928B`) via USB with USB Debugging unlocked and confirm `flutter devices` shows `R5CWC4KJJ2F`.
-2. Run `.\tool\create_release_keystore.ps1` in PowerShell to privately enter your Release Keystore password (outside chat and outside Git).
-3. Build, verify signature, and install the **signed Release APK**:
-   ```powershell
-   flutter build apk --release --no-pub
-   & "E:\Android\Sdk\build-tools\36.1.0\apksigner.bat" verify --verbose build\app\outputs\flutter-apk\app-release.apk
-   adb -s R5CWC4KJJ2F install -r build\app\outputs\flutter-apk\app-release.apk
-   ```
-4. Execute the live checklist on the phone (all 5 tabs, AR/EN RTL/LTR, Search, Favorites, History, Personal Quotes, Daily Quote restart persistence, Copy & Android Share Sheet, Quote Image Studio save/share, and Daily Notification permission & schedule).
+For complete honesty, the following 3 OS-level interactive dialogs/events were verified in unit/widget/manifest tests and remain for a 1-minute manual tap on the phone screen:
+1. **Android Native Share Sheet UI:** Tapping the Share button on-screen to visually confirm the OS Share Sheet picker for text and exported PNG.
+2. **Android 13+ `POST_NOTIFICATIONS` Runtime Prompt & Timed Delivery:** Tapping the Daily Quote Notification toggle in Settings on-screen, granting the OS dialog, and observing the scheduled notification arrive at the chosen minute.
+3. **Post-Reboot Alarm Persistence:** Rebooting the physical phone and confirming `ScheduledNotificationBootReceiver` re-arms the daily reminder.
