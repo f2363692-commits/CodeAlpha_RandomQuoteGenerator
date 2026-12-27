@@ -7,7 +7,7 @@
 ## Key Features
 
 - **Offline-First Architecture:** Pre-populated SQLite database (`assets/db/quotely_seed.db`) copied on first launch — zero mandatory internet connection, zero backend, zero accounts.
-- **Curated & Audited Bilingual Library:** `118` primary-source-attested public-domain and classical Arabic proverb quotations distributed across all `15` categories, with separated `original_work_rights`, `translation_rights`, `license_evidence`, `source_name_ar`, and `authors.source_reference`.
+- **Offline Quote Library:** `5,582` bundled quotations (`3,661` available in English, `1,194` in Arabic), each stored with an attribution status (`verified`, `attributed`, `traditional`, or `unverified`), licence evidence, and source reference.
 - **Editorial Home Experience:** Random Quote on launch, `New Quote` with immediate non-repetition, stable local-day `Daily Quote` persisting across restarts and updating on `AppLifecycleState.resumed`, and 3 quotation display modes (`App Language Only`, `Translation Only`, `Original + Translation` without duplication).
 - **Discover & 15 Categories:** Featured verified editorial showcase and bilingual category browsing with live quote counts.
 - **Advanced Bilingual FTS5 Search:** Instant local full-text search across Arabic, English, and mixed queries (quote text, author, category) with custom Arabic normalization preserving `ة` distinct from `ه` and leaving original texts untouched.
