@@ -41,7 +41,7 @@ class FlutterLocalDailyNotificationService
     tz_data.initializeTimeZones();
     await _syncLocalTimezone();
 
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidInit = AndroidInitializationSettings('ic_notification');
     const initSettings = InitializationSettings(android: androidInit);
     if (Platform.isAndroid) {
       await _plugin.initialize(initSettings);
