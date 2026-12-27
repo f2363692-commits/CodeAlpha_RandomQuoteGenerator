@@ -114,6 +114,9 @@ class AyahNumberOrnament extends StatelessWidget {
       ),
       child: Text(
         '﴿$label﴾',
+        // Ornate parentheses are not mirrored by BiDi, so they only enclose the
+        // number correctly when the run is laid out right-to-left.
+        textDirection: TextDirection.rtl,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
           color: scheme.secondary,
           fontWeight: FontWeight.w800,
