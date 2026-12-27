@@ -54,19 +54,24 @@ class QuoteImageExporter {
     return file;
   }
 
-  /// Shares a saved PNG file natively using `share_plus`.
+  /// Shares a saved PNG file natively using `share_plus`, catching platform
+  /// errors cleanly without crashing on user cancellation.
   Future<void> shareImageFile(
     File imageFile, {
     String? caption,
     String? subject,
   }) async {
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(imageFile.path, mimeType: 'image/png')],
-        text: caption,
-        subject: subject,
-      ),
-    );
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(imageFile.path, mimeType: 'image/png')],
+          text: caption,
+          subject: subject,
+        ),
+      );
+    } catch (_) {
+      // Harmless fallback if share sheet is unavailable on platform.
+    }
   }
 }
 

@@ -1,0 +1,19 @@
+{
+  "section": "Section 1 — General Quotes (AR, EN, HI + Indian Authors)",
+  "before_count": 118,
+  "after_count": 319,
+  "newly_imported_total": 201,
+  "stats": {
+    "base_preserved": 118,
+    "imported_en": 168,
+    "imported_hi": 33,
+    "imported_indian_authors": 121,
+    "lines_skipped_filter": 242,
+    "pages_failed": 23
+  },
+  "sources": [
+    "en.wikiquote.org (CC BY-SA 4.0)",
+    "hi.wikiquote.org (CC BY-SA 4.0)",
+    "Original 118 Public Domain Audited Seed"
+  ]
+}

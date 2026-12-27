@@ -168,6 +168,13 @@ class QuoteTextResolver {
       final ar = q.arabicTranslation?.trim();
       if (ar != null && ar.isNotEmpty) return ar;
       return null;
+    } else if (languageCode == 'hi') {
+      if (q.originalLanguage == 'hi' && q.originalText.trim().isNotEmpty) {
+        return q.originalText.trim();
+      }
+      final hi = q.hindiText?.trim();
+      if (hi != null && hi.isNotEmpty) return hi;
+      return null;
     } else {
       if (q.originalLanguage == 'en' && q.originalText.trim().isNotEmpty) {
         return q.originalText.trim();

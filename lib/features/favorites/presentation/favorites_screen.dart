@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quotely/core/localization/l10n/app_localizations.dart';
+import 'package:quotely/core/widgets/quotely_shared_widgets.dart';
 import 'package:quotely/features/favorites/presentation/favorites_providers.dart';
 import 'package:quotely/features/quotes/domain/quote_text_resolver.dart';
 import 'package:quotely/features/quotes/presentation/library_actions.dart';
@@ -36,8 +37,6 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsProvider);
     final query = ref.watch(favoritesSearchQueryProvider);
@@ -56,95 +55,48 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        l10n.favoritesTitle,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: scheme.primary,
-                        ),
+                      QuotelyScreenHeader(
+                        eyebrow: settings.isArabic
+                            ? 'مجموعتك الخاصة'
+                            : 'SAVED COLLECTION',
+                        title: l10n.favoritesTitle,
                       ),
                       const SizedBox(height: 12),
-                      TextField(
-                        key: const Key('favorites_search_field'),
+                      QuotelySearchField(
+                        fieldKey: const Key('favorites_search_field'),
                         controller: _searchController,
+                        hintText: l10n.favoritesSearchHint,
                         onChanged: (value) {
                           ref
                                   .read(favoritesSearchQueryProvider.notifier)
                                   .state =
                               value;
                         },
-                        decoration: InputDecoration(
-                          hintText: l10n.favoritesSearchHint,
-                          prefixIcon: const Icon(Icons.search_rounded),
-                          suffixIcon: query.isNotEmpty
-                              ? IconButton(
-                                  icon: const Icon(Icons.close_rounded),
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    ref
-                                            .read(
-                                              favoritesSearchQueryProvider
-                                                  .notifier,
-                                            )
-                                            .state =
-                                        '';
-                                  },
-                                )
-                              : null,
-                          filled: true,
-                          fillColor: scheme.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: scheme.outline),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: scheme.outline),
-                          ),
-                        ),
+                        onClear: () {
+                          ref
+                                  .read(favoritesSearchQueryProvider.notifier)
+                                  .state =
+                              '';
+                        },
                       ),
                     ],
                   ),
                 ),
                 Expanded(
                   child: favoritesAsync.when(
-                    loading: () => const Center(
-                      child: CircularProgressIndicator.adaptive(),
-                    ),
+                    loading: () => const QuotelyLoadingState(),
                     error: (_, _) =>
-                        Center(child: Text(l10n.errorLoadingQuotes)),
+                        QuotelyErrorState(message: l10n.errorLoadingQuotes),
                     data: (items) {
                       if (items.isEmpty) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(28),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.favorite_outline_rounded,
-                                  size: 44,
-                                  color: scheme.secondary,
-                                ),
-                                const SizedBox(height: 14),
-                                Text(
-                                  query.trim().isEmpty
-                                      ? l10n.favoritesEmptyTitle
-                                      : l10n.searchNoResultsTitle,
-                                  style: theme.textTheme.titleMedium,
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  query.trim().isEmpty
-                                      ? l10n.favoritesEmptySubtitle
-                                      : l10n.searchNoResultsSubtitle,
-                                  style: theme.textTheme.bodyMedium,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
-                            ),
-                          ),
+                        return QuotelyEmptyState(
+                          icon: Icons.favorite_outline_rounded,
+                          title: query.trim().isEmpty
+                              ? l10n.favoritesEmptyTitle
+                              : l10n.searchNoResultsTitle,
+                          subtitle: query.trim().isEmpty
+                              ? l10n.favoritesEmptySubtitle
+                              : l10n.searchNoResultsSubtitle,
                         );
                       }
 
@@ -154,11 +106,19 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                         separatorBuilder: (_, _) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           final details = items[index];
-                          final resolved = QuoteTextResolver.resolve(
-                            details: details,
-                            languageCode: settings.languageCode,
-                            displayMode: settings.displayMode,
-                          );
+                          final resolved =
+                              QuoteTextResolver.resolve(
+                                details: details,
+                                languageCode: settings.languageCode,
+                                displayMode: settings.displayMode,
+                              ) ??
+                              (details.quote.originalLanguage == 'hi'
+                                  ? QuoteTextResolver.resolve(
+                                      details: details,
+                                      languageCode: 'hi',
+                                      displayMode: settings.displayMode,
+                                    )
+                                  : null);
                           if (resolved == null) return const SizedBox.shrink();
 
                           return QuoteListCard(

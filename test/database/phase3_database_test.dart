@@ -169,7 +169,20 @@ void main() {
         final dbFile = File('assets/db/quotely_seed.db');
         expect(dbFile.existsSync(), isTrue);
 
-        final seedDb = AppDatabase(NativeDatabase(dbFile));
+        final tempDir = await Directory.systemTemp.createTemp(
+          'quotely_phase3_seed_copy_',
+        );
+        addTearDown(() async {
+          if (await tempDir.exists()) {
+            await tempDir.delete(recursive: true);
+          }
+        });
+        final tempDbFile = File(
+          '${tempDir.path}${Platform.pathSeparator}quotely_seed.db',
+        );
+        await dbFile.copy(tempDbFile.path);
+
+        final seedDb = AppDatabase(NativeDatabase(tempDbFile));
         try {
           expect(
             await seedDb.searchQuotesAdvanced(

@@ -157,7 +157,7 @@ void main() {
         // Idempotent second run
         final report2 = await importer.importFromJsonString(content);
         expect(report2.acceptedCount, 0);
-        expect(report2.skippedDuplicateCount, report1.acceptedCount);
+        expect(report2.skippedDuplicateCount, report1.totalInputCount);
         expect(await db.countQuotes(), report1.acceptedCount);
       },
     );
@@ -168,17 +168,32 @@ void main() {
         final dbFile = File('assets/db/quotely_seed.db');
         expect(dbFile.existsSync(), isTrue);
 
-        final seedDb = AppDatabase(NativeDatabase(dbFile));
+        final tempDir = await Directory.systemTemp.createTemp(
+          'quotely_importer_seed_copy_',
+        );
+        addTearDown(() async {
+          if (await tempDir.exists()) {
+            await tempDir.delete(recursive: true);
+          }
+        });
+        final tempDbFile = File(
+          '${tempDir.path}${Platform.pathSeparator}quotely_seed.db',
+        );
+        await dbFile.copy(tempDbFile.path);
+
+        final seedDb = AppDatabase(NativeDatabase(tempDbFile));
         try {
           final total = await seedDb.countQuotes();
           final ftsTotal = await seedDb.countFtsRows();
           final arEligible = await seedDb.getEligibleQuotesForLanguage('ar');
           final enEligible = await seedDb.getEligibleQuotesForLanguage('en');
+          final hiEligible = await seedDb.getEligibleQuotesForLanguage('hi');
 
-          expect(total, greaterThanOrEqualTo(100));
+          expect(total, greaterThanOrEqualTo(5580));
           expect(ftsTotal, total);
-          expect(arEligible.length, total);
-          expect(enEligible.length, total);
+          expect(arEligible.length, 1194);
+          expect(enEligible.length, greaterThanOrEqualTo(3660));
+          expect(hiEligible.length, greaterThanOrEqualTo(845));
 
           // Verify separated legal rights, Arabic source names, and author references
           final allDetails = await seedDb.getAllQuoteDetails();

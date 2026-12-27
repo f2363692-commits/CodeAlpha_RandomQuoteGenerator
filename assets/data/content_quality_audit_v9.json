@@ -1,0 +1,130 @@
+{
+  "total_audited": 5583,
+  "p0_critical": 0,
+  "p1_high": 0,
+  "p2_medium": 0,
+  "semantic_near_duplicates_ge_085": 20,
+  "sample_p1": [],
+  "sample_semantic_dups": [
+    {
+      "lang": "ar",
+      "id1": 4671,
+      "id2": 4716,
+      "jaccard": 0.958,
+      "text1": "أهل البدو أقرب إلى الشجاعة من أهل الحضر، والسبب في ذلك أن أهل الحضر ألقوا جنوبهم",
+      "text2": "في أن أهل البدو أقرب إلى الشجاعة من أهل الحضر والسبب في ذلك أن أهل الحضر ألقوا ج"
+    },
+    {
+      "lang": "ar",
+      "id1": 4997,
+      "id2": 5010,
+      "jaccard": 0.875,
+      "text1": "“الفلسفة هي مظهر الحياة العقلية القوية. وهي وسيلة الانسان إلى أن يتصور الحقائق و",
+      "text2": "الفلسفة هي مظهر الحياة العقلية القوية. وهي وسيلة الانسان إلي أن يتصور الحقائق وي"
+    },
+    {
+      "lang": "en",
+      "id1": 6,
+      "id2": 671,
+      "jaccard": 0.875,
+      "text1": "A journey of a thousand miles begins with a single step.",
+      "text2": "The journey of a thousand miles begins with a single step."
+    },
+    {
+      "lang": "en",
+      "id1": 47,
+      "id2": 3214,
+      "jaccard": 0.882,
+      "text1": "A leader is best when people barely know he exists; when his work is done, they ",
+      "text2": "A leader is best when people barely know he exists, when his work is done, his a"
+    },
+    {
+      "lang": "en",
+      "id1": 1262,
+      "id2": 3196,
+      "jaccard": 0.909,
+      "text1": "All the world's a stage, And all the men and women merely players: They have the",
+      "text2": "All the world is a stage, And all the men and women merely players. They have th"
+    },
+    {
+      "lang": "en",
+      "id1": 2245,
+      "id2": 2538,
+      "jaccard": 0.875,
+      "text1": "Chance is always powerful. Let your hook be always cast; in the pool where you l",
+      "text2": "Let your hook always be cast; in the pool where you least expect it, there will "
+    },
+    {
+      "lang": "en",
+      "id1": 2396,
+      "id2": 3750,
+      "jaccard": 0.857,
+      "text1": "To succeed, we must first believe that we can.",
+      "text2": "In order to succeed, we must first believe that we can."
+    },
+    {
+      "lang": "en",
+      "id1": 2810,
+      "id2": 2907,
+      "jaccard": 0.9,
+      "text1": "Everything that irritates us about others can lead us to an understanding of our",
+      "text2": "Everything that irritates us about others can lead us to a better understanding "
+    },
+    {
+      "lang": "en",
+      "id1": 2063,
+      "id2": 3860,
+      "jaccard": 0.909,
+      "text1": "Opportunity is missed by most because it is dressed in overalls and looks like w",
+      "text2": "Opportunity is missed by most people because it is dressed in overalls and looks"
+    },
+    {
+      "lang": "en",
+      "id1": 2012,
+      "id2": 2118,
+      "jaccard": 0.917,
+      "text1": "Until you make peace with who you are, you'll never be content with what you hav",
+      "text2": "Until you make peace with who you are, you will never be content with what you h"
+    },
+    {
+      "lang": "en",
+      "id1": 561,
+      "id2": 1949,
+      "jaccard": 0.889,
+      "text1": "Do not be too timid and squeamish about your actions. All life is an experiment.",
+      "text2": "Do not be too timid and squeamish about your reactions. All life is an experimen"
+    },
+    {
+      "lang": "en",
+      "id1": 372,
+      "id2": 2379,
+      "jaccard": 0.952,
+      "text1": "Let the future tell the truth and evaluate each one according to his work and ac",
+      "text2": "Let the future tell the truth and evaluate each one according to his work and ac"
+    },
+    {
+      "lang": "en",
+      "id1": 2734,
+      "id2": 3143,
+      "jaccard": 0.867,
+      "text1": "Friendship with oneself is all important, because without it one cannot be frien",
+      "text2": "Friendship with oneself is all important because without it one cannot be friend"
+    },
+    {
+      "lang": "en",
+      "id1": 913,
+      "id2": 3315,
+      "jaccard": 0.875,
+      "text1": "Genius is one percent inspiration, ninety-nine percent perspiration.",
+      "text2": "Genius is one percent inspiration and ninety-nine percent perspiration."
+    },
+    {
+      "lang": "en",
+      "id1": 619,
+      "id2": 2928,
+      "jaccard": 0.875,
+      "text1": "When you have got an elephant by the hind leg, and he is trying to run away, it'",
+      "text2": "When you have got an elephant by the hind legs and he is trying to run away, it'"
+    }
+  ]
+}

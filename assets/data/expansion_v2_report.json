@@ -1,0 +1,33 @@
+{
+  "starting_quotes": 5013,
+  "ar_wikisource_v2": {
+    "input": 130,
+    "added": 130,
+    "skipped_dup": 0
+  },
+  "ar_wikiquote_v2": {
+    "input": 206,
+    "added": 204,
+    "skipped_dup": 2,
+    "verified": 0,
+    "attributed": 204
+  },
+  "hi_kabir_granthavali": {
+    "input": 40,
+    "added": 40,
+    "skipped_dup": 0
+  },
+  "hi_wikiquote_v2": {
+    "input": 22,
+    "added": 22,
+    "skipped_dup": 0,
+    "verified": 0,
+    "attributed": 22
+  },
+  "en_wikisource_v2": {
+    "input": 41,
+    "added": 41,
+    "skipped_dup": 0
+  },
+  "final_quotes": 5450
+}

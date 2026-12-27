@@ -60,7 +60,7 @@ class QuoteSeedImporter {
 
   final AppDatabase db;
 
-  static const Set<String> _validLanguages = {'ar', 'en'};
+  static const Set<String> _validLanguages = {'ar', 'en', 'hi'};
   static const Set<String> _validOrigins = {'editorial', 'user'};
   static const Set<String> _validTranslationStatuses = {
     'native',
@@ -215,6 +215,10 @@ class QuoteSeedImporter {
                   AuthorsCompanion.insert(
                     nameAr: nameAr,
                     nameEn: nameEn,
+                    nameHi: Value((item['name_hi'] as String?)?.trim()),
+                    nationality: Value(
+                      (item['nationality'] as String?)?.trim(),
+                    ),
                     biographyAr: Value(
                       (item['biography_ar'] as String?)?.trim(),
                     ),
@@ -378,6 +382,7 @@ class QuoteSeedImporter {
                 ? englishTranslation
                 : null,
           ),
+          hindiText: Value((item['hindi_text'] as String?)?.trim()),
           translationStatus: Value(translationStatus),
           translatorAttribution: Value(translatorAttribution),
           authorId: authorId!,

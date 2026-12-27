@@ -1,0 +1,49 @@
+{
+  "pipeline_version": "3.0.0-full-bilingual",
+  "output_db": "assets/db/islamic_library.db",
+  "output_db_bytes": 31150080,
+  "output_db_gz": "assets/db/islamic_library.db.gz",
+  "output_db_gz_bytes": 7801850,
+  "integrity_check": [
+    "ok"
+  ],
+  "foreign_key_violations": 0,
+  "stats": {
+    "adhkar_hadeethenc_bilingual": 14,
+    "adhkar_quranic_duas_bilingual": 50,
+    "adhkar_seed": 24,
+    "hadith_hadeethenc": 786,
+    "hadith_seed": 20,
+    "quran_translation_english_rwwad": 6236,
+    "quran_translation_english_saheeh": 6236,
+    "quran_verses_tanzil": 6236,
+    "tafsir_arabic_mokhtasar": 6236,
+    "tafsir_arabic_moyassar": 6236,
+    "tafsir_ibn_kathir_summary": 10,
+    "thematic_links": 15,
+    "wisdom_seed": 15,
+    "wisdom_wikiquote_cited_attributed": 12,
+    "wisdom_wikisource_verified": 55
+  },
+  "database_totals": {
+    "islamic_licenses": 5,
+    "islamic_sources": 11,
+    "quran_surahs": 114,
+    "quran_verses": 6236,
+    "quran_translation_sources": 2,
+    "quran_translations": 12472,
+    "tafsir_sources": 3,
+    "quran_tafsir": 12482,
+    "hadith_books": 7,
+    "hadith": 806,
+    "hadith_gradings": 806,
+    "islamic_wisdom_categories": 10,
+    "islamic_sayings": 82,
+    "adhkar_categories": 9,
+    "adhkar": 88,
+    "islamic_topics": 12,
+    "thematic_links": 15,
+    "islamic_fts": 13448
+  },
+  "quarantined_count": 0
+}

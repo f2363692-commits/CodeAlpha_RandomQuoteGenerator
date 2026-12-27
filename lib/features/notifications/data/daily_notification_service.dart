@@ -9,12 +9,14 @@ import 'package:timezone/timezone.dart' as tz;
 abstract class DailyNotificationScheduler {
   Future<void> initialize();
   Future<bool> requestPermission();
+  Future<bool> areNotificationsEnabled() async => true;
   Future<String> getCurrentTimezone();
   Future<void> scheduleDaily({
     required int hour,
     required int minute,
     required String languageCode,
   });
+  Future<void> showTestNotification({required String languageCode}) async {}
   Future<void> cancelDaily();
 }
 
@@ -67,6 +69,18 @@ class FlutterLocalDailyNotificationService
   }
 
   @override
+  Future<bool> areNotificationsEnabled() async {
+    await initialize();
+    if (!Platform.isAndroid) return true;
+    final androidImpl = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (androidImpl == null) return true;
+    return (await androidImpl.areNotificationsEnabled()) ?? true;
+  }
+
+  @override
   Future<bool> requestPermission() async {
     await initialize();
     if (!Platform.isAndroid) return true;
@@ -76,7 +90,8 @@ class FlutterLocalDailyNotificationService
         >();
     if (androidImpl == null) return true;
     final granted = await androidImpl.requestNotificationsPermission();
-    return granted ?? true;
+    if (granted != null) return granted;
+    return (await androidImpl.areNotificationsEnabled()) ?? false;
   }
 
   /// Computes the next local [tz.TZDateTime] occurrence of [hour]:[minute].
@@ -144,6 +159,30 @@ class FlutterLocalDailyNotificationService
       NotificationDetails(android: androidDetails),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
+    );
+  }
+
+  @override
+  Future<void> showTestNotification({required String languageCode}) async {
+    await initialize();
+    if (!Platform.isAndroid) return;
+    final isArabic = languageCode == 'ar';
+    final androidDetails = AndroidNotificationDetails(
+      kChannelId,
+      isArabic ? 'اقتباس اليوم' : 'Daily Quote',
+      channelDescription: isArabic
+          ? 'تذكير يومي اختياري لقراءة اقتباس اليوم'
+          : 'Optional daily reminder to read your Daily Quote',
+      importance: Importance.high,
+      priority: Priority.high,
+    );
+    await _plugin.show(
+      kDailyQuoteNotificationId + 1,
+      isArabic ? 'إشعار تجريبي — Quotely' : 'Test Notification — Quotely',
+      isArabic
+          ? 'تم التحقق من عمل الإشعارات المحلية بنجاح.'
+          : 'Local daily quote notifications are working.',
+      NotificationDetails(android: androidDetails),
     );
   }
 

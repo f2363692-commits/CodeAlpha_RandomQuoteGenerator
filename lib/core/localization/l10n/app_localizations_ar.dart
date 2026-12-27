@@ -367,4 +367,331 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacyDescription =>
       'لا يتطلب حساباً ولا يجمع بيانات شخصية؛ جميع المفضلة والسجل والاقتباسات الشخصية محفوظة محلياً على جهازك فقط.';
+
+  @override
+  String get islamicLibraryTitle => 'المكتبة الإسلامية';
+
+  @override
+  String get islamicLibrarySubtitle =>
+      'القرآن الكريم وتفسير الآيات والمصادر الموثقة دون اتصال';
+
+  @override
+  String get islamicLibraryCardAction => 'فتح المكتبة';
+
+  @override
+  String get quranSectionTitle => 'القرآن الكريم';
+
+  @override
+  String get quranSectionSubtitle =>
+      'تصفح السور بالرسم العثماني مع التفسير والبحث';
+
+  @override
+  String get tafsirSectionTitle => 'تفسير الآيات';
+
+  @override
+  String get tafsirSectionSubtitle =>
+      'مصادر التفسير الموثقة والمفصولة عن النص القرآني';
+
+  @override
+  String get hadithSectionTitle => 'الأحاديث النبوية';
+
+  @override
+  String get wisdomSectionTitle => 'الحكم والأقوال الإسلامية';
+
+  @override
+  String get adhkarSectionTitle => 'الأذكار والأدعية';
+
+  @override
+  String get comingInNextPhase => 'قريباً في المرحلة القادمة';
+
+  @override
+  String get quranSurahsTitle => 'سور القرآن الكريم';
+
+  @override
+  String get quranSearchHint => 'ابحث باسم السورة أو نص الآية...';
+
+  @override
+  String get filterAllSurahs => 'الكل';
+
+  @override
+  String get filterAvailableSurahs => 'المتوفرة للقراءة';
+
+  @override
+  String get filterMeccan => 'مكية';
+
+  @override
+  String get filterMedinan => 'مدنية';
+
+  @override
+  String get revelationMeccan => 'مكية';
+
+  @override
+  String get revelationMedinan => 'مدنية';
+
+  @override
+  String get revelationDisputed => 'مختلف فيها';
+
+  @override
+  String get ayahCountLabel => 'آية';
+
+  @override
+  String get versesAvailableLabel => 'متوفرة';
+
+  @override
+  String get partialCorpusBannerTitle => 'حالة اكتمال المحتوى القرآني';
+
+  @override
+  String get partialCorpusBannerBody =>
+      'تضم النسخة الأولية حالياً 59 آية موثقة بالرسم العثماني من أصل 6,236 آية. لا يتم توليد أي آيات مفقودة، ويمكن استيراد المصحف الكامل لاحقاً من مصدر رسمي معتمد.';
+
+  @override
+  String get surahNotYetImportedTitle => 'آيات هذه السورة غير مستوردة بعد';
+
+  @override
+  String get surahNotYetImportedBody =>
+      'تم تسجيل بيانات السورة وترتيبها الرسمي فقط. التزاماً بسلامة النص القرآني، لا يتم عرض أو توليد آيات قبل استيرادها من مصدر رسمي معتمد.';
+
+  @override
+  String get surahPartialBanner =>
+      'تتوفر حالياً آيات مختارة موثقة من هذه السورة فقط، مع عرض رقم كل آية الحقيقي دون إخفاء الفجوات.';
+
+  @override
+  String get jumpToAyahTitle => 'الانتقال إلى آية';
+
+  @override
+  String get jumpToAyahAction => 'انتقال';
+
+  @override
+  String get ayahNotAvailableInSurah =>
+      'هذه الآية غير متوفرة حالياً في النسخة الأولية لهذه السورة.';
+
+  @override
+  String get previousSurah => 'السورة السابقة';
+
+  @override
+  String get nextSurah => 'السورة التالية';
+
+  @override
+  String get previousAyah => 'الآية السابقة';
+
+  @override
+  String get nextAyah => 'الآية التالية';
+
+  @override
+  String get ayahDetailsTitle => 'تفاصيل الآية';
+
+  @override
+  String get tafsirSelectionTitle => 'اختيار مصدر التفسير';
+
+  @override
+  String get tafsirDetailsTitle => 'تفسير الآية';
+
+  @override
+  String get readTafsirAction => 'التفسير';
+
+  @override
+  String get chooseTafsirSource => 'مصدر التفسير';
+
+  @override
+  String get tafsirSummaryBadge => 'ملخص تفسير موثق (ليس النص الكامل)';
+
+  @override
+  String get tafsirOriginalBadge => 'نص تفسير أصلي موثق';
+
+  @override
+  String get tafsirSummaryDisclaimer =>
+      'تنبيه توثيق: هذا النص ملخص مختصر مستند إلى كتاب التفسير المذكور وليس النص الحرفي الكامل للكتاب.';
+
+  @override
+  String get noTafsirForAyahTitle => 'لا يتوفر تفسير مسجّل لهذه الآية حالياً';
+
+  @override
+  String get noTafsirForAyahBody =>
+      'لم يتم استيراد تفسير لهذه الآية بعد. لا يتم إنشاء تفاسير تلقائية حفاظاً على الأمانة العلمية.';
+
+  @override
+  String get shareAyahAsImage => 'صورة الآية';
+
+  @override
+  String get savedAyatSection => 'الآيات المحفوظة';
+
+  @override
+  String get recentReadingSection => 'آخر ما قرأت';
+
+  @override
+  String get quranSearchResultsTitle => 'نتائج البحث في القرآن الكريم';
+
+  @override
+  String get noQuranSearchResults =>
+      'لم يُعثر على آيات مطابقة ضمن الآيات المتوفرة حالياً.';
+
+  @override
+  String get juzLabel => 'الجزء';
+
+  @override
+  String get pageLabel => 'الصفحة';
+
+  @override
+  String get uthmaniScriptLabel => 'الرسم العثماني الأصلي';
+
+  @override
+  String get activeSourceBadge => 'مُفعّل';
+
+  @override
+  String get unifiedDiscoverySectionTitle => 'اكتشف من جميع الأقسام';
+
+  @override
+  String get sectionAllRandom => 'الكل (عشوائي)';
+
+  @override
+  String get sectionQuranTafsir => 'القرآن والتفسير';
+
+  @override
+  String get sectionQuranLinked => 'آية وتفسير واقتباس';
+
+  @override
+  String get sectionHadith => 'الأحاديث النبوية';
+
+  @override
+  String get sectionIslamicWisdom => 'حكم إسلامية';
+
+  @override
+  String get sectionAdhkar => 'أذكار وأدعية';
+
+  @override
+  String get sectionGeneralQuotes => 'اقتباسات Quotely';
+
+  @override
+  String get sectionThematicBundle => 'محتوى مترابط';
+
+  @override
+  String get anotherContentAction => 'محتوى آخر';
+
+  @override
+  String get anotherAyahAction => 'آية أخرى';
+
+  @override
+  String get anotherQuoteAction => 'اقتباس آخر';
+
+  @override
+  String get anotherTafsirAction => 'تفسير آخر';
+
+  @override
+  String get modeAyahTafsir => 'آية + تفسير';
+
+  @override
+  String get modeAyahQuote => 'آية + اقتباس';
+
+  @override
+  String get modeAyahTafsirQuote => 'آية + تفسير + اقتباس';
+
+  @override
+  String get modeQuoteAyah => 'اقتباس + آية';
+
+  @override
+  String get modeRandomDiscover => 'اكتشف عشوائياً';
+
+  @override
+  String get relatedQuoteHeading => 'اقتباس موثق مرتبط بمعنى الآية';
+
+  @override
+  String get relationReasonLabel => 'سبب الارتباط';
+
+  @override
+  String get humanQuoteDisclaimer => 'قول موثق تحريرياً — ليس نصاً شرعياً';
+
+  @override
+  String get additionalRelatedHeading => 'محتوى إضافي مرتبط بالموضوع';
+
+  @override
+  String get saveShareScopeTitle => 'اختر نطاق الحفظ أو المشاركة';
+
+  @override
+  String get scopeAyahOnly => 'الآية وحدها';
+
+  @override
+  String get scopeAyahAndTafsir => 'الآية مع تفسيرها';
+
+  @override
+  String get scopeAyahAndQuote => 'الآية مع اقتباسها المرتبط';
+
+  @override
+  String get scopeAllTogether => 'الآية والتفسير والاقتباس معاً';
+
+  @override
+  String get dailyReflectionBadge => 'آية اليوم مع تفسيرها';
+
+  @override
+  String get hadithGradeLabel => 'الدرجة';
+
+  @override
+  String get hadithUnverifiedGrade => 'لم يتم التحقق من الدرجة';
+
+  @override
+  String get dhikrRepeatLabel => 'التكرار الثابت';
+
+  @override
+  String get inlineTafsirHeading => 'التفسير';
+
+  @override
+  String get noInlineTafsirNotice => 'لم يتوفر تفسير موثق لهذه الآية بعد.';
+
+  @override
+  String get hadithLibrarySubtitle =>
+      'تصفح الأحاديث بدرجاتها وتخريجها وشرحها بالعربية والإنجليزية';
+
+  @override
+  String get hadithSearchHint => 'ابحث في متن الحديث أو الراوي أو التخريج...';
+
+  @override
+  String get hadithFilterAllBooks => 'كل الكتب';
+
+  @override
+  String get hadithFilterAllGrades => 'كل الدرجات';
+
+  @override
+  String get hadithFilterSahih => 'صحيح';
+
+  @override
+  String get hadithFilterHasan => 'حسن';
+
+  @override
+  String get hadithFilterFavorites => 'المحفوظة';
+
+  @override
+  String get hadithNarratorLabel => 'الراوي';
+
+  @override
+  String get hadithTakhrijLabel => 'التخريج والمصدر';
+
+  @override
+  String get hadithExplanationLabel => 'الشرح والبيان';
+
+  @override
+  String get hadithDetailsTitle => 'تفاصيل الحديث';
+
+  @override
+  String get hadithBilingualLabel => 'عربي + EN';
+
+  @override
+  String get hadithNoResultsTitle => 'لا توجد أحاديث مطابقة';
+
+  @override
+  String get hadithNoResultsSubtitle =>
+      'جرّب كلمة عربية أو إنجليزية أخرى أو امسح عوامل التصفية.';
+
+  @override
+  String get wisdomVerifiedPrimary => 'موثق من المصدر الأصلي';
+
+  @override
+  String get wisdomAttributedCited => 'منسوب — بمصدر مذكور';
+
+  @override
+  String get searchLanguageFilterAll => 'كل اللغات';
+
+  @override
+  String get searchLanguageFilterHindi => 'हिन्दी (الهندية)';
+
+  @override
+  String get availableInDiscoveryBadge => 'متاح عبر الاكتشاف الموحد';
 }

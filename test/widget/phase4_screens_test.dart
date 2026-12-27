@@ -59,6 +59,12 @@ class _StubScheduler implements DailyNotificationScheduler {
   Future<bool> requestPermission() async => granted;
 
   @override
+  Future<bool> areNotificationsEnabled() async => granted;
+
+  @override
+  Future<void> showTestNotification({required String languageCode}) async {}
+
+  @override
   Future<String> getCurrentTimezone() async => 'UTC';
 
   @override

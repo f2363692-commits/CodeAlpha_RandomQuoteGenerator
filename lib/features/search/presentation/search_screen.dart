@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quotely/core/localization/l10n/app_localizations.dart';
+import 'package:quotely/core/theme/quotely_tokens.dart';
+import 'package:quotely/core/widgets/quotely_shared_widgets.dart';
 import 'package:quotely/features/discover/presentation/discover_providers.dart';
 import 'package:quotely/features/quotes/domain/quote_text_resolver.dart';
 import 'package:quotely/features/quotes/presentation/library_actions.dart';
@@ -42,7 +44,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsProvider);
     final filter = ref.watch(searchFilterProvider);
@@ -62,87 +63,135 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        l10n.searchTitle,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: scheme.primary,
-                        ),
+                      QuotelyScreenHeader(
+                        eyebrow: settings.isArabic
+                            ? 'بحث فوري دون اتصال'
+                            : 'OFFLINE FTS5 SEARCH',
+                        title: l10n.searchTitle,
                       ),
                       const SizedBox(height: 12),
-                      TextField(
-                        key: const Key('search_input_field'),
+                      QuotelySearchField(
+                        fieldKey: const Key('search_input_field'),
                         controller: _controller,
-                        textInputAction: TextInputAction.search,
+                        hintText: l10n.searchHint,
                         onChanged: (value) {
                           ref.read(searchFilterProvider.notifier).state = filter
                               .copyWith(query: value);
                         },
-                        decoration: InputDecoration(
-                          hintText: l10n.searchHint,
-                          prefixIcon: const Icon(Icons.search_rounded),
-                          suffixIcon: filter.query.isNotEmpty
-                              ? IconButton(
-                                  icon: const Icon(Icons.close_rounded),
-                                  onPressed: () {
-                                    _controller.clear();
-                                    ref
-                                        .read(searchFilterProvider.notifier)
-                                        .state = filter.copyWith(
-                                      query: '',
-                                    );
-                                  },
-                                )
-                              : null,
-                          filled: true,
-                          fillColor: scheme.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: scheme.outline),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: scheme.outline),
-                          ),
-                        ),
+                        onClear: () {
+                          ref.read(searchFilterProvider.notifier).state = filter
+                              .copyWith(query: '');
+                        },
                       ),
                       const SizedBox(height: 10),
 
-                      // Origin filter chips (All / Editorial / Personal)
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        children: [
-                          ChoiceChip(
-                            label: Text(l10n.filterAll),
-                            selected: filter.origin == null,
-                            onSelected: (_) {
-                              ref.read(searchFilterProvider.notifier).state =
-                                  filter.copyWith(clearOrigin: true);
-                            },
-                          ),
-                          ChoiceChip(
-                            label: Text(l10n.filterEditorial),
-                            selected: filter.origin == 'editorial',
-                            onSelected: (_) {
-                              ref.read(searchFilterProvider.notifier).state =
-                                  filter.copyWith(origin: 'editorial');
-                            },
-                          ),
-                          ChoiceChip(
-                            label: Text(l10n.filterPersonal),
-                            selected: filter.origin == 'user',
-                            onSelected: (_) {
-                              ref.read(searchFilterProvider.notifier).state =
-                                  filter.copyWith(origin: 'user');
-                            },
-                          ),
-                          if (filter.hasActiveCriteria)
-                            ActionChip(
-                              label: Text(l10n.clearFilters),
-                              onPressed: _clearAll,
+                      // Single-row scrollable filter bar (Origin + Language)
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            ChoiceChip(
+                              label: Text(l10n.filterAll),
+                              selected: filter.origin == null,
+                              onSelected: (_) {
+                                ref.read(searchFilterProvider.notifier).state =
+                                    filter.copyWith(clearOrigin: true);
+                              },
                             ),
-                        ],
+                            const SizedBox(width: 6),
+                            ChoiceChip(
+                              label: Text(l10n.filterEditorial),
+                              selected: filter.origin == 'editorial',
+                              onSelected: (_) {
+                                ref.read(searchFilterProvider.notifier).state =
+                                    filter.copyWith(origin: 'editorial');
+                              },
+                            ),
+                            const SizedBox(width: 6),
+                            ChoiceChip(
+                              label: Text(l10n.filterPersonal),
+                              selected: filter.origin == 'user',
+                              onSelected: (_) {
+                                ref.read(searchFilterProvider.notifier).state =
+                                    filter.copyWith(origin: 'user');
+                              },
+                            ),
+                            Container(
+                              width: 1,
+                              height: 22,
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
+                              color: context.qColors.border,
+                            ),
+                            ChoiceChip(
+                              key: const Key('search_lang_all'),
+                              label: Text(l10n.searchLanguageFilterAll),
+                              selected: filter.languageFilter == 'all',
+                              onSelected: (selected) {
+                                ref
+                                    .read(searchFilterProvider.notifier)
+                                    .state = selected
+                                    ? filter.copyWith(languageFilter: 'all')
+                                    : filter.copyWith(
+                                        clearLanguageFilter: true,
+                                      );
+                              },
+                            ),
+                            const SizedBox(width: 6),
+                            ChoiceChip(
+                              key: const Key('search_lang_ar'),
+                              label: const Text('العربية'),
+                              selected: filter.languageFilter == 'ar',
+                              onSelected: (selected) {
+                                ref
+                                    .read(searchFilterProvider.notifier)
+                                    .state = selected
+                                    ? filter.copyWith(languageFilter: 'ar')
+                                    : filter.copyWith(
+                                        clearLanguageFilter: true,
+                                      );
+                              },
+                            ),
+                            const SizedBox(width: 6),
+                            ChoiceChip(
+                              key: const Key('search_lang_en'),
+                              label: const Text('English'),
+                              selected: filter.languageFilter == 'en',
+                              onSelected: (selected) {
+                                ref
+                                    .read(searchFilterProvider.notifier)
+                                    .state = selected
+                                    ? filter.copyWith(languageFilter: 'en')
+                                    : filter.copyWith(
+                                        clearLanguageFilter: true,
+                                      );
+                              },
+                            ),
+                            const SizedBox(width: 6),
+                            ChoiceChip(
+                              key: const Key('search_lang_hi'),
+                              label: const Text('हिन्दी'),
+                              selected: filter.languageFilter == 'hi',
+                              onSelected: (selected) {
+                                ref
+                                    .read(searchFilterProvider.notifier)
+                                    .state = selected
+                                    ? filter.copyWith(languageFilter: 'hi')
+                                    : filter.copyWith(
+                                        clearLanguageFilter: true,
+                                      );
+                              },
+                            ),
+                            if (filter.hasActiveCriteria) ...[
+                              const SizedBox(width: 6),
+                              ActionChip(
+                                label: Text(l10n.clearFilters),
+                                onPressed: _clearAll,
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -185,19 +234,19 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 // Search results area
                 Expanded(
                   child: !filter.hasActiveCriteria
-                      ? _EmptySearchPrompt(
+                      ? QuotelyEmptyState(
+                          icon: Icons.search_rounded,
                           title: l10n.searchEmptyPromptTitle,
                           subtitle: l10n.searchEmptyPromptSubtitle,
                         )
                       : resultsAsync.when(
-                          loading: () => const Center(
-                            child: CircularProgressIndicator.adaptive(),
+                          loading: () => const QuotelyLoadingState(),
+                          error: (_, _) => QuotelyErrorState(
+                            message: l10n.errorLoadingQuotes,
                           ),
-                          error: (_, _) =>
-                              Center(child: Text(l10n.errorLoadingQuotes)),
                           data: (results) {
                             if (results.isEmpty) {
-                              return _EmptySearchPrompt(
+                              return QuotelyEmptyState(
                                 icon: Icons.search_off_rounded,
                                 title: l10n.searchNoResultsTitle,
                                 subtitle: l10n.searchNoResultsSubtitle,
@@ -232,10 +281,22 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                         const SizedBox(height: 12),
                                     itemBuilder: (context, index) {
                                       final details = results[index];
+                                      final targetLang =
+                                          (filter.languageFilter == 'ar' ||
+                                              filter.languageFilter == 'en' ||
+                                              filter.languageFilter == 'hi')
+                                          ? filter.languageFilter!
+                                          : settings.languageCode;
                                       final resolved =
                                           QuoteTextResolver.resolve(
                                             details: details,
-                                            languageCode: settings.languageCode,
+                                            languageCode: targetLang,
+                                            displayMode: settings.displayMode,
+                                          ) ??
+                                          QuoteTextResolver.resolve(
+                                            details: details,
+                                            languageCode:
+                                                details.quote.originalLanguage,
                                             displayMode: settings.displayMode,
                                           );
                                       if (resolved == null) {
@@ -292,54 +353,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptySearchPrompt extends StatelessWidget {
-  const _EmptySearchPrompt({
-    this.icon = Icons.manage_search_rounded,
-    required this.title,
-    required this.subtitle,
-    this.actionLabel,
-    this.onAction,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final String? actionLabel;
-  final VoidCallback? onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 44, color: theme.colorScheme.secondary),
-            const SizedBox(height: 14),
-            Text(
-              title,
-              style: theme.textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              subtitle,
-              style: theme.textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 16),
-              OutlinedButton(onPressed: onAction, child: Text(actionLabel!)),
-            ],
-          ],
         ),
       ),
     );

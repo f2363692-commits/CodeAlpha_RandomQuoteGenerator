@@ -22,14 +22,41 @@ class Sources extends Table {
   IntColumn get licenseId => integer().references(Licenses, #id)();
 }
 
-/// Bilingual quotation categories (15 initial SRS categories).
+/// Multilingual hierarchical quotation categories (AR, EN, HI).
 class Categories extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get slug => text().unique()();
   TextColumn get nameAr => text()();
   TextColumn get nameEn => text()();
+  TextColumn get nameHi => text().nullable()();
+  TextColumn get descriptionAr => text().nullable()();
+  TextColumn get descriptionEn => text().nullable()();
+  TextColumn get descriptionHi => text().nullable()();
   TextColumn get icon => text()();
+  IntColumn get parentId => integer().nullable()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+}
+
+/// Many-to-many semantic quote-to-category links with provenance & confidence.
+@TableIndex(name: 'idx_quote_categories_quote_id', columns: {#quoteId})
+@TableIndex(name: 'idx_quote_categories_category_id', columns: {#categoryId})
+class QuoteCategories extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get quoteId =>
+      integer().references(Quotes, #id, onDelete: KeyAction.cascade)();
+  IntColumn get categoryId =>
+      integer().references(Categories, #id, onDelete: KeyAction.cascade)();
+  RealColumn get confidence => real().withDefault(const Constant(1.0))();
+  TextColumn get assignmentMethod =>
+      text().withDefault(const Constant('semantic_rules'))();
+  TextColumn get reviewStatus =>
+      text().withDefault(const Constant('approved'))();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {quoteId, categoryId},
+  ];
 }
 
 /// Bilingual author profiles.
@@ -37,6 +64,8 @@ class Authors extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get nameAr => text()();
   TextColumn get nameEn => text()();
+  TextColumn get nameHi => text().nullable()();
+  TextColumn get nationality => text().nullable()();
   TextColumn get biographyAr => text().nullable()();
   TextColumn get biographyEn => text().nullable()();
   TextColumn get sourceReference => text().nullable()();
@@ -62,6 +91,7 @@ class Quotes extends Table {
   TextColumn get originalLanguage => text()();
   TextColumn get arabicTranslation => text().nullable()();
   TextColumn get englishTranslation => text().nullable()();
+  TextColumn get hindiText => text().nullable()();
   TextColumn get translationStatus =>
       text().withDefault(const Constant('reviewed'))();
   TextColumn get translatorAttribution => text().nullable()();
@@ -77,6 +107,7 @@ class Quotes extends Table {
   TextColumn get origin => text().withDefault(const Constant('editorial'))();
   TextColumn get searchTextAr => text().withDefault(const Constant(''))();
   TextColumn get searchTextEn => text().withDefault(const Constant(''))();
+  TextColumn get searchTextHi => text().withDefault(const Constant(''))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -96,6 +127,41 @@ class QuoteHistory extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get quoteId =>
       integer().references(Quotes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get displayedAt =>
+      dateTime().withDefault(currentDateAndTime)();
+}
+
+/// Polymorphic user favorites for Islamic Library content stored in `quotely.db`
+/// so user state remains completely decoupled from read-only `islamic_library.db`.
+///
+/// `contentType`: `'quran'` | `'tafsir'` | `'hadith'` | `'wisdom'` | `'dhikr'`
+@TableIndex(name: 'idx_content_favorites_type', columns: {#contentType})
+@TableIndex(name: 'idx_content_favorites_created_at', columns: {#createdAt})
+class ContentFavorites extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get contentType => text()();
+  IntColumn get contentId => integer()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {contentType, contentId},
+  ];
+}
+
+/// Polymorphic reading history for Islamic Library items stored in `quotely.db`.
+///
+/// `contentType`: `'quran'` | `'tafsir'` | `'hadith'` | `'wisdom'` | `'dhikr'`
+@TableIndex(
+  name: 'idx_content_history_type_id',
+  columns: {#contentType, #contentId},
+)
+@TableIndex(name: 'idx_content_history_displayed_at', columns: {#displayedAt})
+class ContentReadingHistory extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get contentType => text()();
+  IntColumn get contentId => integer()();
+  TextColumn get titleSnapshot => text().withDefault(const Constant(''))();
   DateTimeColumn get displayedAt =>
       dateTime().withDefault(currentDateAndTime)();
 }

@@ -1,0 +1,21 @@
+{
+  "starting_quotes": 1758,
+  "sayd_al_khatir": {
+    "input": 20,
+    "added": 20,
+    "skipped_dup": 0
+  },
+  "quotable_io_data": {
+    "input": 2127,
+    "added": 2089,
+    "skipped_dup": 38,
+    "skipped_invalid": 0
+  },
+  "nkilm_hindi_quotes": {
+    "input": 549,
+    "added": 535,
+    "skipped_dup": 14,
+    "skipped_invalid": 0
+  },
+  "final_quotes": 4402
+}

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:quotely/core/database/app_database.dart';
 import 'package:quotely/core/localization/l10n/app_localizations.dart';
+import 'package:quotely/core/widgets/quotely_shared_widgets.dart';
 import 'package:quotely/features/quotes/domain/quote_text_resolver.dart';
+import 'package:quotely/features/quotes/presentation/widgets/quote_provenance_sheet.dart';
 import 'package:quotely/features/sharing/presentation/quote_image_generator_screen.dart';
 
 /// Reusable editorial quotation card used across Discover, Category browsing,
@@ -80,38 +82,56 @@ class QuoteListCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 4,
+                InkWell(
+                  borderRadius: BorderRadius.circular(999),
+                  onTap: () => showQuoteProvenanceSheet(
+                    context,
+                    details: details,
+                    resolved: resolved,
                   ),
-                  decoration: BoxDecoration(
-                    color: _isUserQuote
-                        ? scheme.secondary.withValues(alpha: 0.14)
-                        : scheme.surfaceContainerHighest.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        _isUserQuote
-                            ? Icons.edit_note_rounded
-                            : (details.quote.attributionStatus == 'verified'
-                                  ? Icons.verified_outlined
-                                  : Icons.auto_stories_outlined),
-                        size: 14,
-                        color: _isUserQuote ? scheme.secondary : scheme.primary,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        _attributionBadge(l10n),
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: _isUserQuote ? scheme.secondary : null,
-                          fontWeight: FontWeight.w600,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _isUserQuote
+                          ? scheme.secondary.withValues(alpha: 0.14)
+                          : scheme.surfaceContainerHighest.withValues(
+                              alpha: 0.7,
+                            ),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          _isUserQuote
+                              ? Icons.edit_note_rounded
+                              : (details.quote.attributionStatus == 'verified'
+                                    ? Icons.verified_outlined
+                                    : Icons.auto_stories_outlined),
+                          size: 14,
+                          color: _isUserQuote
+                              ? scheme.secondary
+                              : scheme.primary,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Text(
+                          _attributionBadge(l10n),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: _isUserQuote ? scheme.secondary : null,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: 3),
+                        Icon(
+                          Icons.info_outline_rounded,
+                          size: 13,
+                          color: scheme.onSurface.withValues(alpha: 0.55),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -168,11 +188,31 @@ class QuoteListCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        resolved.authorName,
+                        resolved.primaryLanguage == 'hi' &&
+                                (details.author.nameHi?.trim().isNotEmpty ??
+                                    false)
+                            ? '${details.author.nameHi} (${details.author.nameEn})'
+                            : resolved.authorName,
                         style: theme.textTheme.labelLarge?.copyWith(
                           color: scheme.primary,
                         ),
                       ),
+                      if (resolved.primaryLanguage == 'hi' ||
+                          (details.author.nationality?.trim().isNotEmpty ??
+                              false))
+                        Text(
+                          [
+                            if (resolved.primaryLanguage == 'hi')
+                              'हिन्दी • Hindi',
+                            if (details.author.nationality?.trim().isNotEmpty ??
+                                false)
+                              details.author.nationality!.trim(),
+                          ].join(' • '),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: scheme.secondary,
+                            fontSize: 11,
+                          ),
+                        ),
                       if (resolved.sourceName != null &&
                           resolved.sourceName!.isNotEmpty)
                         Text(
@@ -193,81 +233,107 @@ class QuoteListCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                IconButton(
+                QuotelyFavoriteIconButton(
                   tooltip: details.isFavorite
                       ? l10n.favoriteRemove
                       : l10n.favoriteAdd,
-                  visualDensity: VisualDensity.compact,
+                  isFavorite: details.isFavorite,
                   onPressed: onToggleFavorite,
-                  icon: Icon(
-                    details.isFavorite
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    size: 20,
-                    color: details.isFavorite
-                        ? scheme.error
-                        : scheme.onSurface.withValues(alpha: 0.7),
-                  ),
                 ),
                 IconButton(
-                  tooltip: l10n.copyQuote,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: onCopy,
-                  icon: Icon(
-                    Icons.copy_rounded,
-                    size: 19,
-                    color: scheme.onSurface.withValues(alpha: 0.7),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.createImageTooltip,
-                  visualDensity: VisualDensity.compact,
+                  tooltip: l10n.shareQuote,
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            QuoteImageGeneratorScreen(resolved: resolved),
+                    showModalBottomSheet<void>(
+                      context: context,
+                      builder: (sheetCtx) => SafeArea(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ListTile(
+                                leading: const Icon(Icons.copy_rounded),
+                                title: Text(l10n.copyQuote),
+                                onTap: () {
+                                  Navigator.of(sheetCtx).pop();
+                                  onCopy();
+                                },
+                              ),
+                              ListTile(
+                                leading: const Icon(Icons.share_outlined),
+                                title: Text(l10n.shareQuote),
+                                onTap: () {
+                                  Navigator.of(sheetCtx).pop();
+                                  onShare();
+                                },
+                              ),
+                              ListTile(
+                                leading: const Icon(Icons.image_outlined),
+                                title: Text(l10n.createImageTooltip),
+                                onTap: () {
+                                  Navigator.of(sheetCtx).pop();
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => QuoteImageGeneratorScreen(
+                                        resolved: resolved,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                              ListTile(
+                                leading: const Icon(
+                                  Icons.verified_user_outlined,
+                                ),
+                                title: Text(l10n.sourceLabel),
+                                onTap: () {
+                                  Navigator.of(sheetCtx).pop();
+                                  showQuoteProvenanceSheet(
+                                    context,
+                                    details: details,
+                                    resolved: resolved,
+                                  );
+                                },
+                              ),
+                              if (onEdit != null)
+                                ListTile(
+                                  leading: Icon(
+                                    Icons.edit_outlined,
+                                    color: scheme.primary,
+                                  ),
+                                  title: Text(l10n.edit),
+                                  onTap: () {
+                                    Navigator.of(sheetCtx).pop();
+                                    onEdit!();
+                                  },
+                                ),
+                              if (onDelete != null)
+                                ListTile(
+                                  leading: Icon(
+                                    Icons.delete_outline_rounded,
+                                    color: scheme.error,
+                                  ),
+                                  title: Text(
+                                    l10n.delete,
+                                    style: TextStyle(color: scheme.error),
+                                  ),
+                                  onTap: () {
+                                    Navigator.of(sheetCtx).pop();
+                                    onDelete!();
+                                  },
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
                     );
                   },
                   icon: Icon(
-                    Icons.image_outlined,
-                    size: 19,
-                    color: scheme.onSurface.withValues(alpha: 0.7),
+                    Icons.more_horiz_rounded,
+                    size: 21,
+                    color: scheme.onSurface.withValues(alpha: 0.72),
                   ),
                 ),
-                IconButton(
-                  tooltip: l10n.shareQuote,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: onShare,
-                  icon: Icon(
-                    Icons.share_outlined,
-                    size: 19,
-                    color: scheme.onSurface.withValues(alpha: 0.7),
-                  ),
-                ),
-                if (onEdit != null)
-                  IconButton(
-                    tooltip: l10n.edit,
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onEdit,
-                    icon: Icon(
-                      Icons.edit_outlined,
-                      size: 19,
-                      color: scheme.primary,
-                    ),
-                  ),
-                if (onDelete != null)
-                  IconButton(
-                    tooltip: l10n.delete,
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onDelete,
-                    icon: Icon(
-                      Icons.delete_outline_rounded,
-                      size: 19,
-                      color: scheme.error,
-                    ),
-                  ),
               ],
             ),
           ],

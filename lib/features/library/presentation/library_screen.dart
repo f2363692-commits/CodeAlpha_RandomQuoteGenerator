@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quotely/core/localization/l10n/app_localizations.dart';
+import 'package:quotely/core/widgets/quotely_shared_widgets.dart';
 import 'package:quotely/features/history/presentation/history_view.dart';
+import 'package:quotely/features/settings/presentation/settings_providers.dart';
 import 'package:quotely/features/user_quotes/presentation/user_quote_editor_sheet.dart';
 import 'package:quotely/features/user_quotes/presentation/user_quotes_view.dart';
 
@@ -20,9 +22,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
+    final isArabic = ref.watch(appSettingsProvider).isArabic;
 
     return Scaffold(
       floatingActionButton: _activeTab == _LibraryTab.myQuotes
@@ -45,14 +46,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        l10n.libraryTitle,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: scheme.primary,
-                        ),
+                      QuotelyScreenHeader(
+                        eyebrow: isArabic
+                            ? 'مكتبتك الشخصية'
+                            : 'PERSONAL LIBRARY',
+                        title: l10n.libraryTitle,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 14),
                       SizedBox(
                         width: double.infinity,
                         child: SegmentedButton<_LibraryTab>(
@@ -78,8 +78,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 ),
                 Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
+                  child: QuotelyAnimatedSwap(
                     child: _activeTab == _LibraryTab.myQuotes
                         ? const UserQuotesView(key: ValueKey('my_quotes'))
                         : const HistoryView(key: ValueKey('history')),

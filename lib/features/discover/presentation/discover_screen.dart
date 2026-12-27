@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:quotely/core/localization/l10n/app_localizations.dart';
+import 'package:quotely/core/theme/quotely_tokens.dart';
+import 'package:quotely/core/widgets/quotely_shared_widgets.dart';
 import 'package:quotely/features/discover/presentation/category_quotes_screen.dart';
 import 'package:quotely/features/discover/presentation/discover_providers.dart';
 import 'package:quotely/features/quotes/domain/quote_text_resolver.dart';
@@ -10,12 +13,26 @@ import 'package:quotely/features/settings/presentation/settings_providers.dart';
 import 'package:quotely/features/sharing/data/quote_share_service.dart';
 
 /// Editorial Discover screen showcasing featured verified quotations and
-/// browsing across all 15 bilingual categories.
-class DiscoverScreen extends ConsumerWidget {
+/// browsing across hierarchical bilingual/trilingual categories.
+class DiscoverScreen extends ConsumerStatefulWidget {
   const DiscoverScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DiscoverScreen> createState() => _DiscoverScreenState();
+}
+
+class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
+  final TextEditingController _catSearchController = TextEditingController();
+  String _catQuery = '';
+
+  @override
+  void dispose() {
+    _catSearchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
@@ -32,24 +49,116 @@ class DiscoverScreen extends ConsumerWidget {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
                   sliver: SliverToBoxAdapter(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.discoverTitle,
-                          style: theme.textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: scheme.primary,
+                    child: QuotelyScreenHeader(
+                      eyebrow: settings.isArabic
+                          ? 'مكتبة المعرفة'
+                          : 'EXPLORE LIBRARY',
+                      title: l10n.discoverTitle,
+                      subtitle: l10n.discoverSubtitle,
+                    ),
+                  ),
+                ),
+
+                // Prominent Islamic Library Bento Hero Card (Option A)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                  sliver: SliverToBoxAdapter(
+                    child: QuotelyEditorialCard(
+                      key: const Key('discover_islamic_library_card'),
+                      padding: const EdgeInsets.all(20),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topRight,
+                        end: Alignment.bottomLeft,
+                        colors: [Color(0xFF23474B), Color(0xFF152C2F)],
+                      ),
+                      onTap: () => context.push('/islamic-library'),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: const Color(
+                                0xFFE0B86A,
+                              ).withValues(alpha: 0.18),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: const Color(
+                                  0xFFE0B86A,
+                                ).withValues(alpha: 0.35),
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.menu_book_rounded,
+                              color: Color(0xFFE0B86A),
+                              size: 26,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          l10n.discoverSubtitle,
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    settings.isArabic
+                                        ? 'القرآن • التفسير • الحديث'
+                                        : 'QURAN • TAFSIR • HADITH',
+                                    style: theme.textTheme.labelMedium
+                                        ?.copyWith(
+                                          color: const Color(0xFFE0B86A),
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 10.5,
+                                        ),
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  l10n.islamicLibraryTitle,
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    color: const Color(0xFFF9F6F0),
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  l10n.islamicLibrarySubtitle,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: const Color(
+                                      0xFFF9F6F0,
+                                    ).withValues(alpha: 0.84),
+                                    fontSize: 12.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Container(
+                            width: 34,
+                            height: 34,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.12),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              size: 14,
+                              color: Color(0xFFF9F6F0),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -211,111 +320,106 @@ class DiscoverScreen extends ConsumerWidget {
                   ),
                 ),
 
-                // Categories Grid Header
+                // Categories Grid Header + Search
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
                   sliver: SliverToBoxAdapter(
-                    child: Text(
-                      l10n.categoriesSection,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        QuotelySectionHeader(title: l10n.categoriesSection),
+                        const SizedBox(height: QuotelySpacing.sm),
+                        QuotelySearchField(
+                          controller: _catSearchController,
+                          hintText: settings.isArabic
+                              ? 'ابحث في التصنيفات...'
+                              : 'Filter categories...',
+                          onChanged: (v) => setState(
+                            () => _catQuery = v.trim().toLowerCase(),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
 
-                // 15 Categories Grid
+                // Hierarchical Categories Grid (Parents + Subcategories)
                 categoriesAsync.when(
-                  loading: () => const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(32),
-                      child: Center(
-                        child: CircularProgressIndicator.adaptive(),
-                      ),
-                    ),
-                  ),
+                  loading: () =>
+                      const SliverToBoxAdapter(child: QuotelyLoadingState()),
                   error: (_, _) => SliverToBoxAdapter(
-                    child: Center(child: Text(l10n.errorLoadingQuotes)),
+                    child: QuotelyErrorState(message: l10n.errorLoadingQuotes),
                   ),
-                  data: (categories) => SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
-                    sliver: SliverGrid(
-                      gridDelegate:
-                          const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 210,
-                            mainAxisSpacing: 12,
-                            crossAxisSpacing: 12,
-                            childAspectRatio: 1.38,
-                          ),
-                      delegate: SliverChildBuilderDelegate((context, index) {
-                        final entry = categories[index];
-                        final cat = entry.category;
-                        final label = settings.isArabic
-                            ? cat.nameAr
-                            : cat.nameEn;
+                  data: (allCategories) {
+                    final categories = _catQuery.isEmpty
+                        ? allCategories
+                        : allCategories.where((entry) {
+                            final c = entry.category;
+                            return c.nameAr.toLowerCase().contains(_catQuery) ||
+                                c.nameEn.toLowerCase().contains(_catQuery) ||
+                                (c.nameHi?.toLowerCase().contains(_catQuery) ??
+                                    false);
+                          }).toList();
 
-                        return InkWell(
-                          key: Key('category_card_${cat.slug}'),
-                          borderRadius: BorderRadius.circular(20),
-                          onTap: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    CategoryQuotesScreen(category: cat),
-                              ),
-                            );
+                    if (categories.isEmpty) {
+                      return SliverToBoxAdapter(
+                        child: QuotelyEmptyState(
+                          icon: Icons.category_outlined,
+                          title: l10n.searchNoResultsTitle,
+                          subtitle: l10n.searchNoResultsSubtitle,
+                          actionLabel: settings.isArabic
+                              ? 'مسح الفلتر'
+                              : 'Clear Filter',
+                          onAction: () {
+                            _catSearchController.clear();
+                            setState(() => _catQuery = '');
                           },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: scheme.surface,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: scheme.outline),
+                        ),
+                      );
+                    }
+
+                    return SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+                      sliver: SliverGrid(
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 210,
+                              mainAxisSpacing: 12,
+                              crossAxisSpacing: 12,
+                              childAspectRatio: 1.22,
                             ),
-                            padding: const EdgeInsets.all(14),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    color: scheme.primary.withValues(
-                                      alpha: 0.10,
-                                    ),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Icon(
-                                    iconForCategory(cat.icon),
-                                    size: 20,
-                                    color: scheme.primary,
-                                  ),
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      label,
-                                      style: theme.textTheme.titleMedium
-                                          ?.copyWith(fontSize: 15),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      l10n.categoryQuotesCount(
-                                        entry.quoteCount,
-                                      ),
-                                      style: theme.textTheme.labelMedium,
-                                    ),
-                                  ],
-                                ),
-                              ],
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          final entry = categories[index];
+                          final cat = entry.category;
+                          final label = settings.isArabic
+                              ? cat.nameAr
+                              : cat.nameEn;
+                          final isSub = cat.parentId != null;
+
+                          return QuotelyBentoTile(
+                            key: Key('category_card_${cat.slug}'),
+                            icon: iconForCategory(cat.icon),
+                            title: label,
+                            badgeText: '${entry.quoteCount}',
+                            subtitle: l10n.categoryQuotesCount(
+                              entry.quoteCount,
                             ),
-                          ),
-                        );
-                      }, childCount: categories.length),
-                    ),
-                  ),
+                            accentColor: isSub
+                                ? scheme.secondary
+                                : scheme.primary,
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      CategoryQuotesScreen(category: cat),
+                                ),
+                              );
+                            },
+                          );
+                        }, childCount: categories.length),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),

@@ -8,6 +8,8 @@ import 'package:timezone/timezone.dart' as tz;
 
 class _FakeNotificationScheduler implements DailyNotificationScheduler {
   bool grantPermission = true;
+  bool osEnabled = true;
+  int testNotifCount = 0;
   String currentTimezone = 'Asia/Riyadh';
   int scheduleCount = 0;
   int cancelCount = 0;
@@ -20,6 +22,14 @@ class _FakeNotificationScheduler implements DailyNotificationScheduler {
 
   @override
   Future<bool> requestPermission() async => grantPermission;
+
+  @override
+  Future<bool> areNotificationsEnabled() async => osEnabled;
+
+  @override
+  Future<void> showTestNotification({required String languageCode}) async {
+    testNotifCount++;
+  }
 
   @override
   Future<String> getCurrentTimezone() async => currentTimezone;

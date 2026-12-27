@@ -51,21 +51,55 @@ class HistoryQuoteEntry {
     Categories,
     Authors,
     Quotes,
+    QuoteCategories,
     Favorites,
     QuoteHistory,
+    ContentFavorites,
+    ContentReadingHistory,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll();
       await _createFtsInfrastructure();
+    },
+    onUpgrade: (Migrator m, int from, int to) async {
+      if (from < 2) {
+        await m.createTable(contentFavorites);
+        await m.createTable(contentReadingHistory);
+        await m.createIndex(idxContentFavoritesType);
+        await m.createIndex(idxContentFavoritesCreatedAt);
+        await m.createIndex(idxContentHistoryTypeId);
+        await m.createIndex(idxContentHistoryDisplayedAt);
+      }
+      if (from < 3) {
+        await m.addColumn(authors, authors.nameHi);
+        await m.addColumn(authors, authors.nationality);
+        await m.addColumn(quotes, quotes.hindiText);
+        await m.addColumn(quotes, quotes.searchTextHi);
+      }
+      if (from < 4) {
+        await m.addColumn(categories, categories.nameHi);
+        await m.addColumn(categories, categories.descriptionAr);
+        await m.addColumn(categories, categories.descriptionEn);
+        await m.addColumn(categories, categories.descriptionHi);
+        await m.addColumn(categories, categories.parentId);
+        await m.addColumn(categories, categories.isActive);
+        await m.createTable(quoteCategories);
+        await m.createIndex(idxQuoteCategoriesQuoteId);
+        await m.createIndex(idxQuoteCategoriesCategoryId);
+        await customStatement('''
+          INSERT OR IGNORE INTO quote_categories (quote_id, category_id, confidence, assignment_method, review_status)
+          SELECT id, category_id, 1.0, 'editorial', 'approved' FROM quotes;
+        ''');
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -173,6 +207,9 @@ class AppDatabase extends _$AppDatabase {
     final enRaw = q.originalLanguage == 'en'
         ? q.originalText
         : (q.englishTranslation ?? '');
+    final hiRaw = q.originalLanguage == 'hi'
+        ? q.originalText
+        : (q.hindiText ?? '');
 
     final searchAr = q.searchTextAr.isNotEmpty
         ? q.searchTextAr
@@ -180,6 +217,14 @@ class AppDatabase extends _$AppDatabase {
     final searchEn = q.searchTextEn.isNotEmpty
         ? q.searchTextEn
         : SearchNormalizer.normalizeEnglish(enRaw);
+    final searchHi = q.searchTextHi.isNotEmpty
+        ? q.searchTextHi
+        : SearchNormalizer.normalizeEnglish(hiRaw);
+    final ftsEnHi = '$searchEn $searchHi'.trim();
+    final authorEnHi = [
+      SearchNormalizer.normalizeEnglish(details.author.nameEn),
+      SearchNormalizer.normalizeEnglish(details.author.nameHi ?? ''),
+    ].where((s) => s.isNotEmpty).join(' ');
 
     await customStatement(
       '''
@@ -196,9 +241,9 @@ class AppDatabase extends _$AppDatabase {
       [
         quoteId,
         searchAr,
-        searchEn,
+        ftsEnHi,
         SearchNormalizer.normalizeArabic(details.author.nameAr),
-        SearchNormalizer.normalizeEnglish(details.author.nameEn),
+        authorEnHi,
         SearchNormalizer.normalizeArabic(details.category.nameAr),
         SearchNormalizer.normalizeEnglish(details.category.nameEn),
       ],
@@ -225,12 +270,18 @@ class AppDatabase extends _$AppDatabase {
         ? companion.englishTranslation.value
         : null;
 
+    final hiText = companion.hindiText.present
+        ? companion.hindiText.value
+        : null;
+
     final arText = originalLang == 'ar' ? originalText : (arTranslation ?? '');
     final enText = originalLang == 'en' ? originalText : (enTranslation ?? '');
+    final hiResolved = originalLang == 'hi' ? originalText : (hiText ?? '');
 
     final enriched = companion.copyWith(
       searchTextAr: Value(SearchNormalizer.normalizeArabic(arText)),
       searchTextEn: Value(SearchNormalizer.normalizeEnglish(enText)),
+      searchTextHi: Value(SearchNormalizer.normalizeEnglish(hiResolved)),
     );
 
     final id = await into(quotes).insert(enriched);
@@ -262,12 +313,18 @@ class AppDatabase extends _$AppDatabase {
         ? updates.englishTranslation.value
         : existing.englishTranslation;
 
+    final hiText = updates.hindiText.present
+        ? updates.hindiText.value
+        : existing.hindiText;
+
     final arText = originalLang == 'ar' ? originalText : (arTranslation ?? '');
     final enText = originalLang == 'en' ? originalText : (enTranslation ?? '');
+    final hiResolved = originalLang == 'hi' ? originalText : (hiText ?? '');
 
     final enriched = updates.copyWith(
       searchTextAr: Value(SearchNormalizer.normalizeArabic(arText)),
       searchTextEn: Value(SearchNormalizer.normalizeEnglish(enText)),
+      searchTextHi: Value(SearchNormalizer.normalizeEnglish(hiResolved)),
     );
 
     final affected = await (update(
@@ -346,6 +403,12 @@ class AppDatabase extends _$AppDatabase {
               quotes.originalText.trim().length.isBiggerThanValue(0)) |
           (quotes.arabicTranslation.isNotNull() &
               quotes.arabicTranslation.trim().length.isBiggerThanValue(0));
+    } else if (languageCode == 'hi') {
+      eligibilityPredicate =
+          (quotes.originalLanguage.equals('hi') &
+              quotes.originalText.trim().length.isBiggerThanValue(0)) |
+          (quotes.hindiText.isNotNull() &
+              quotes.hindiText.trim().length.isBiggerThanValue(0));
     } else {
       eligibilityPredicate =
           (quotes.originalLanguage.equals('en') &
@@ -449,6 +512,15 @@ class AppDatabase extends _$AppDatabase {
 
   /// Helper predicate enforcing SRS 2.5 language eligibility.
   Expression<bool> _languageEligibilityPredicate(String languageCode) {
+    if (languageCode == 'all') {
+      return quotes.originalText.trim().length.isBiggerThanValue(0);
+    }
+    if (languageCode == 'hi') {
+      return (quotes.originalLanguage.equals('hi') &
+              quotes.originalText.trim().length.isBiggerThanValue(0)) |
+          (quotes.hindiText.isNotNull() &
+              quotes.hindiText.trim().length.isBiggerThanValue(0));
+    }
     if (languageCode == 'ar') {
       return (quotes.originalLanguage.equals('ar') &
               quotes.originalText.trim().length.isBiggerThanValue(0)) |
@@ -461,34 +533,91 @@ class AppDatabase extends _$AppDatabase {
             quotes.englishTranslation.trim().length.isBiggerThanValue(0));
   }
 
-  /// Returns all categories ordered by `sortOrder` along with eligible quote
-  /// counts for [languageCode].
+  /// Returns all active categories ordered by `sortOrder` along with
+  /// deduplicated (`COUNT(DISTINCT quote_id)`) eligible quote counts for [languageCode],
+  /// rolling up subcategory quotes into parent categories without double-counting.
   Future<List<CategoryWithCount>> getCategoriesWithCounts(
     String languageCode,
   ) async {
-    final allCats = await (select(
-      categories,
-    )..orderBy([(t) => OrderingTerm.asc(t.sortOrder)])).get();
-    final eligible = await getEligibleQuotesForLanguage(languageCode);
+    final allCats =
+        await (select(categories)
+              ..where((t) => t.isActive.equals(true))
+              ..orderBy([(t) => OrderingTerm.asc(t.sortOrder)]))
+            .get();
 
-    final counts = <int, int>{};
-    for (final item in eligible) {
-      counts[item.category.id] = (counts[item.category.id] ?? 0) + 1;
+    final langSql = switch (languageCode) {
+      'ar' =>
+        "(q.original_language = 'ar' OR length(trim(coalesce(q.arabic_translation, ''))) > 0)",
+      'hi' =>
+        "(q.original_language = 'hi' OR length(trim(coalesce(q.hindi_text, ''))) > 0)",
+      _ =>
+        "(q.original_language = 'en' OR length(trim(coalesce(q.english_translation, ''))) > 0)",
+    };
+
+    // Map each category to its own ID + any direct child category IDs
+    final childrenByParent = <int, List<int>>{};
+    for (final c in allCats) {
+      if (c.parentId != null) {
+        childrenByParent.putIfAbsent(c.parentId!, () => []).add(c.id);
+      }
     }
 
-    return allCats
-        .map(
-          (cat) =>
-              CategoryWithCount(category: cat, quoteCount: counts[cat.id] ?? 0),
-        )
-        .toList();
+    // Load (category_id, quote_id) pairs from both quote_categories & quotes.category_id
+    final rows = await customSelect('''
+      SELECT qc.category_id AS cid, q.id AS qid
+      FROM quote_categories qc
+      JOIN quotes q ON q.id = qc.quote_id
+      WHERE $langSql
+      UNION
+      SELECT q.category_id AS cid, q.id AS qid
+      FROM quotes q
+      WHERE $langSql
+    ''').get();
+
+    final quotesByCat = <int, Set<int>>{};
+    for (final r in rows) {
+      final cid = r.read<int>('cid');
+      final qid = r.read<int>('qid');
+      quotesByCat.putIfAbsent(cid, () => <int>{}).add(qid);
+    }
+
+    return allCats.map((cat) {
+      final distinctIds = <int>{...(quotesByCat[cat.id] ?? const <int>{})};
+      for (final childId in (childrenByParent[cat.id] ?? const <int>[])) {
+        distinctIds.addAll(quotesByCat[childId] ?? const <int>{});
+      }
+      return CategoryWithCount(category: cat, quoteCount: distinctIds.length);
+    }).toList();
   }
 
-  /// Returns eligible quotes belonging to [categoryId] for [languageCode].
+  /// Returns eligible quotes belonging to [categoryId] (or any of its
+  /// subcategories), deduplicated across multi-label `quote_categories` links.
   Future<List<QuoteWithDetails>> getQuotesByCategory(
     int categoryId, {
     required String languageCode,
   }) async {
+    final childCats = await (select(
+      categories,
+    )..where((t) => t.parentId.equals(categoryId))).get();
+    final targetIds = {categoryId, ...childCats.map((c) => c.id)}.toList();
+    final placeholders = List.filled(targetIds.length, '?').join(',');
+
+    final matchedRows = await customSelect(
+      '''
+      SELECT DISTINCT q.id AS qid
+      FROM quotes q
+      LEFT JOIN quote_categories qc ON qc.quote_id = q.id
+      WHERE q.category_id IN ($placeholders) OR qc.category_id IN ($placeholders)
+      ''',
+      variables: [
+        for (final id in targetIds) Variable.withInt(id),
+        for (final id in targetIds) Variable.withInt(id),
+      ],
+    ).get();
+
+    final matchedIds = matchedRows.map((r) => r.read<int>('qid')).toList();
+    if (matchedIds.isEmpty) return const [];
+
     final query =
         select(quotes).join([
             innerJoin(authors, authors.id.equalsExp(quotes.authorId)),
@@ -498,7 +627,7 @@ class AppDatabase extends _$AppDatabase {
             leftOuterJoin(favorites, favorites.quoteId.equalsExp(quotes.id)),
           ])
           ..where(
-            quotes.categoryId.equals(categoryId) &
+            quotes.id.isIn(matchedIds) &
                 _languageEligibilityPredicate(languageCode),
           )
           ..orderBy([
@@ -614,7 +743,10 @@ class AppDatabase extends _$AppDatabase {
             innerJoin(licenses, licenses.id.equalsExp(quotes.licenseId)),
             leftOuterJoin(sources, sources.id.equalsExp(quotes.sourceId)),
           ])
-          ..where(_languageEligibilityPredicate(languageCode))
+          ..where(
+            _languageEligibilityPredicate(languageCode) |
+                _languageEligibilityPredicate('hi'),
+          )
           ..orderBy([OrderingTerm.desc(favorites.createdAt)]);
 
     final rows = await query.get();
@@ -630,8 +762,10 @@ class AppDatabase extends _$AppDatabase {
       final hay = [
         item.quote.searchTextAr,
         item.quote.searchTextEn,
+        item.quote.searchTextHi,
         SearchNormalizer.normalizeArabic(item.author.nameAr),
         SearchNormalizer.normalizeEnglish(item.author.nameEn),
+        SearchNormalizer.normalizeEnglish(item.author.nameHi ?? ''),
         SearchNormalizer.normalizeArabic(item.category.nameAr),
         SearchNormalizer.normalizeEnglish(item.category.nameEn),
       ].join(' ');
@@ -671,6 +805,142 @@ class AppDatabase extends _$AppDatabase {
   /// Clears all rows in `quote_history`.
   Future<int> clearQuoteHistory() {
     return delete(quoteHistory).go();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Polymorphic Islamic Library User State (stored in quotely.db v2)
+  // ---------------------------------------------------------------------------
+
+  static const Set<String> validIslamicContentTypes = {
+    'quran',
+    'tafsir',
+    'hadith',
+    'wisdom',
+    'dhikr',
+  };
+
+  void _assertValidContentType(String contentType) {
+    if (!validIslamicContentTypes.contains(contentType)) {
+      throw ArgumentError('Unsupported Islamic contentType: "$contentType"');
+    }
+  }
+
+  /// Adds or removes an Islamic Library item from `content_favorites`.
+  /// Returns `true` if now favorited, `false` if removed.
+  Future<bool> toggleContentFavorite({
+    required String contentType,
+    required int contentId,
+  }) async {
+    _assertValidContentType(contentType);
+    final existing =
+        await (select(contentFavorites)..where(
+              (t) =>
+                  t.contentType.equals(contentType) &
+                  t.contentId.equals(contentId),
+            ))
+            .getSingleOrNull();
+
+    if (existing != null) {
+      await (delete(
+        contentFavorites,
+      )..where((t) => t.id.equals(existing.id))).go();
+      return false;
+    }
+
+    await into(contentFavorites).insert(
+      ContentFavoritesCompanion.insert(
+        contentType: contentType,
+        contentId: contentId,
+      ),
+      mode: InsertMode.insertOrIgnore,
+    );
+    return true;
+  }
+
+  Future<bool> isContentFavorite({
+    required String contentType,
+    required int contentId,
+  }) async {
+    _assertValidContentType(contentType);
+    final row =
+        await (select(contentFavorites)..where(
+              (t) =>
+                  t.contentType.equals(contentType) &
+                  t.contentId.equals(contentId),
+            ))
+            .getSingleOrNull();
+    return row != null;
+  }
+
+  Future<List<ContentFavorite>> getContentFavorites({String? contentType}) {
+    final query = select(contentFavorites)
+      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
+    if (contentType != null) {
+      _assertValidContentType(contentType);
+      query.where((t) => t.contentType.equals(contentType));
+    }
+    return query.get();
+  }
+
+  /// Records an Islamic Library reading event while preventing consecutive
+  /// duplicate entries for the same `(contentType, contentId)`.
+  Future<void> recordContentReadingHistory({
+    required String contentType,
+    required int contentId,
+    String titleSnapshot = '',
+  }) async {
+    _assertValidContentType(contentType);
+    final latest =
+        await (select(contentReadingHistory)
+              ..orderBy([(t) => OrderingTerm.desc(t.displayedAt)])
+              ..limit(1))
+            .getSingleOrNull();
+
+    if (latest != null &&
+        latest.contentType == contentType &&
+        latest.contentId == contentId) {
+      await (update(
+        contentReadingHistory,
+      )..where((t) => t.id.equals(latest.id))).write(
+        ContentReadingHistoryCompanion(
+          displayedAt: Value(DateTime.now()),
+          titleSnapshot: Value(titleSnapshot),
+        ),
+      );
+      return;
+    }
+
+    await into(contentReadingHistory).insert(
+      ContentReadingHistoryCompanion.insert(
+        contentType: contentType,
+        contentId: contentId,
+        titleSnapshot: Value(titleSnapshot),
+      ),
+    );
+  }
+
+  Future<List<ContentReadingHistoryData>> getContentReadingHistory({
+    String? contentType,
+    int limit = 100,
+  }) {
+    final query = select(contentReadingHistory)
+      ..orderBy([(t) => OrderingTerm.desc(t.displayedAt)])
+      ..limit(limit);
+    if (contentType != null) {
+      _assertValidContentType(contentType);
+      query.where((t) => t.contentType.equals(contentType));
+    }
+    return query.get();
+  }
+
+  Future<int> clearContentReadingHistory({String? contentType}) {
+    if (contentType != null) {
+      _assertValidContentType(contentType);
+      return (delete(
+        contentReadingHistory,
+      )..where((t) => t.contentType.equals(contentType))).go();
+    }
+    return delete(contentReadingHistory).go();
   }
 
   /// Returns all user-created personal quotations (`origin == 'user'`).

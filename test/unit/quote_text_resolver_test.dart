@@ -36,6 +36,7 @@ QuoteWithDetails _makeDetails({
       origin: 'editorial',
       searchTextAr: '',
       searchTextEn: '',
+      searchTextHi: '',
       createdAt: DateTime(2026),
     ),
     author: Author(id: 1, nameAr: authorAr, nameEn: authorEn),
@@ -45,6 +46,7 @@ QuoteWithDetails _makeDetails({
       nameAr: categoryAr,
       nameEn: categoryEn,
       icon: 'auto_awesome',
+      isActive: true,
       sortOrder: 4,
     ),
     license: const License(

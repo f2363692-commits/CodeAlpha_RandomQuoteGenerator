@@ -1,0 +1,21 @@
+{
+  "starting_quotes": 4402,
+  "sayd_al_khatir_full": {
+    "input": 218,
+    "added": 198,
+    "skipped_dup": 20
+  },
+  "adab_al_saghir": {
+    "input": 40,
+    "added": 40,
+    "skipped_dup": 0
+  },
+  "ar_wikiquote_10authors": {
+    "input": 377,
+    "added": 373,
+    "skipped_dup": 4,
+    "verified": 54,
+    "attributed": 319
+  },
+  "final_quotes": 5013
+}

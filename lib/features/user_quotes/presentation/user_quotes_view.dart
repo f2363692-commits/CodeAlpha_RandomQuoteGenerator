@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quotely/core/database/app_database.dart';
 import 'package:quotely/core/localization/l10n/app_localizations.dart';
+import 'package:quotely/core/widgets/quotely_shared_widgets.dart';
 import 'package:quotely/features/quotes/domain/quote_text_resolver.dart';
 import 'package:quotely/features/quotes/presentation/library_actions.dart';
 import 'package:quotely/features/quotes/presentation/widgets/quote_list_card.dart';
@@ -59,50 +60,19 @@ class UserQuotesView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsProvider);
     final userQuotesAsync = ref.watch(userQuotesProvider);
 
     return userQuotesAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator.adaptive()),
-      error: (_, _) => Center(child: Text(l10n.errorLoadingQuotes)),
+      loading: () => const QuotelyLoadingState(),
+      error: (_, _) => QuotelyErrorState(message: l10n.errorLoadingQuotes),
       data: (items) {
         if (items.isEmpty) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(28),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.edit_note_rounded,
-                    size: 46,
-                    color: scheme.secondary,
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    l10n.myQuotesEmptyTitle,
-                    style: theme.textTheme.titleMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.myQuotesEmptySubtitle,
-                    style: theme.textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 18),
-                  FilledButton.icon(
-                    key: const Key('empty_add_quote_button'),
-                    onPressed: () => showUserQuoteEditorSheet(context: context),
-                    icon: const Icon(Icons.add_rounded),
-                    label: Text(l10n.addQuoteAction),
-                  ),
-                ],
-              ),
-            ),
+          return QuotelyEmptyState(
+            icon: Icons.edit_note_rounded,
+            title: l10n.myQuotesEmptyTitle,
+            subtitle: l10n.myQuotesEmptySubtitle,
           );
         }
 

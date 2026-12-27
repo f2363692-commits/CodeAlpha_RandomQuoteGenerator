@@ -781,6 +781,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No account required. Favorites, history, and personal quotes are stored strictly on your device with zero tracking or external servers.'**
   String get privacyDescription;
+
+  /// No description provided for @islamicLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Library'**
+  String get islamicLibraryTitle;
+
+  /// No description provided for @islamicLibrarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Holy Quran, Tafsir & verified classical sources'**
+  String get islamicLibrarySubtitle;
+
+  /// No description provided for @islamicLibraryCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Library'**
+  String get islamicLibraryCardAction;
+
+  /// No description provided for @quranSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Quran'**
+  String get quranSectionTitle;
+
+  /// No description provided for @quranSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Surahs in Uthmani script with Tafsir & search'**
+  String get quranSectionSubtitle;
+
+  /// No description provided for @tafsirSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Tafsir'**
+  String get tafsirSectionTitle;
+
+  /// No description provided for @tafsirSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified commentary sources strictly separated from Ayat'**
+  String get tafsirSectionSubtitle;
+
+  /// No description provided for @hadithSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prophetic Hadith'**
+  String get hadithSectionTitle;
+
+  /// No description provided for @wisdomSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Wisdom'**
+  String get wisdomSectionTitle;
+
+  /// No description provided for @adhkarSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar & Duas'**
+  String get adhkarSectionTitle;
+
+  /// No description provided for @comingInNextPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in next phase'**
+  String get comingInNextPhase;
+
+  /// No description provided for @quranSurahsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs of the Holy Quran'**
+  String get quranSurahsTitle;
+
+  /// No description provided for @quranSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by Surah name or Quranic text...'**
+  String get quranSearchHint;
+
+  /// No description provided for @filterAllSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAllSurahs;
+
+  /// No description provided for @filterAvailableSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to Read'**
+  String get filterAvailableSurahs;
+
+  /// No description provided for @filterMeccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get filterMeccan;
+
+  /// No description provided for @filterMedinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get filterMedinan;
+
+  /// No description provided for @revelationMeccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get revelationMeccan;
+
+  /// No description provided for @revelationMedinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get revelationMedinan;
+
+  /// No description provided for @revelationDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get revelationDisputed;
+
+  /// No description provided for @ayahCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayat'**
+  String get ayahCountLabel;
+
+  /// No description provided for @versesAvailableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'available'**
+  String get versesAvailableLabel;
+
+  /// No description provided for @partialCorpusBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Content Completeness Notice'**
+  String get partialCorpusBannerTitle;
+
+  /// No description provided for @partialCorpusBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This initial offline edition includes 59 verified Uthmani verses out of 6,236. Missing verses are never fabricated and can be imported cleanly from an official verified dataset.'**
+  String get partialCorpusBannerBody;
+
+  /// No description provided for @surahNotYetImportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses for this Surah are not imported yet'**
+  String get surahNotYetImportedTitle;
+
+  /// No description provided for @surahNotYetImportedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only official Surah metadata is registered so far. To preserve scriptural integrity, no verses are generated or simulated prior to importing an official verified Quran file.'**
+  String get surahNotYetImportedBody;
+
+  /// No description provided for @surahPartialBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Only selected verified Ayat from this Surah are currently bundled. Each Ayah displays its true verse number transparently.'**
+  String get surahPartialBanner;
+
+  /// No description provided for @jumpToAyahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to Ayah'**
+  String get jumpToAyahTitle;
+
+  /// No description provided for @jumpToAyahAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get jumpToAyahAction;
+
+  /// No description provided for @ayahNotAvailableInSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'That Ayah is not bundled in this initial edition yet.'**
+  String get ayahNotAvailableInSurah;
+
+  /// No description provided for @previousSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Surah'**
+  String get previousSurah;
+
+  /// No description provided for @nextSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Surah'**
+  String get nextSurah;
+
+  /// No description provided for @previousAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Ayah'**
+  String get previousAyah;
+
+  /// No description provided for @nextAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Ayah'**
+  String get nextAyah;
+
+  /// No description provided for @ayahDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah Details'**
+  String get ayahDetailsTitle;
+
+  /// No description provided for @tafsirSelectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Tafsir Source'**
+  String get tafsirSelectionTitle;
+
+  /// No description provided for @tafsirDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah Tafsir'**
+  String get tafsirDetailsTitle;
+
+  /// No description provided for @readTafsirAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get readTafsirAction;
+
+  /// No description provided for @chooseTafsirSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir Source'**
+  String get chooseTafsirSource;
+
+  /// No description provided for @tafsirSummaryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Concise Summary (Not full book text)'**
+  String get tafsirSummaryBadge;
+
+  /// No description provided for @tafsirOriginalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Original Tafsir'**
+  String get tafsirOriginalBadge;
+
+  /// No description provided for @tafsirSummaryDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribution Notice: This entry is a concise summary based on the cited Tafsir work, not the full verbatim text of the original book.'**
+  String get tafsirSummaryDisclaimer;
+
+  /// No description provided for @noTafsirForAyahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Tafsir entry recorded for this Ayah yet'**
+  String get noTafsirForAyahTitle;
+
+  /// No description provided for @noTafsirForAyahBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir for this Ayah has not been imported yet. Explanations are never auto-generated.'**
+  String get noTafsirForAyahBody;
+
+  /// No description provided for @shareAyahAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah Image'**
+  String get shareAyahAsImage;
+
+  /// No description provided for @savedAyatSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Ayat'**
+  String get savedAyatSection;
+
+  /// No description provided for @recentReadingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Read'**
+  String get recentReadingSection;
+
+  /// No description provided for @quranSearchResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Search Results'**
+  String get quranSearchResultsTitle;
+
+  /// No description provided for @noQuranSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching verses found in the currently bundled Ayat.'**
+  String get noQuranSearchResults;
+
+  /// No description provided for @juzLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get juzLabel;
+
+  /// No description provided for @pageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get pageLabel;
+
+  /// No description provided for @uthmaniScriptLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Original Uthmani Script'**
+  String get uthmaniScriptLabel;
+
+  /// No description provided for @activeSourceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeSourceBadge;
+
+  /// No description provided for @unifiedDiscoverySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Across All Sections'**
+  String get unifiedDiscoverySectionTitle;
+
+  /// No description provided for @sectionAllRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'All (Random)'**
+  String get sectionAllRandom;
+
+  /// No description provided for @sectionQuranTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran & Tafsir'**
+  String get sectionQuranTafsir;
+
+  /// No description provided for @sectionQuranLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah + Tafsir + Quote'**
+  String get sectionQuranLinked;
+
+  /// No description provided for @sectionHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Prophetic Hadith'**
+  String get sectionHadith;
+
+  /// No description provided for @sectionIslamicWisdom.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Wisdom'**
+  String get sectionIslamicWisdom;
+
+  /// No description provided for @sectionAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar & Duas'**
+  String get sectionAdhkar;
+
+  /// No description provided for @sectionGeneralQuotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotely Quotes'**
+  String get sectionGeneralQuotes;
+
+  /// No description provided for @sectionThematicBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thematic Bundle'**
+  String get sectionThematicBundle;
+
+  /// No description provided for @anotherContentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'More Content'**
+  String get anotherContentAction;
+
+  /// No description provided for @anotherAyahAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Ayah'**
+  String get anotherAyahAction;
+
+  /// No description provided for @anotherQuoteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Quote'**
+  String get anotherQuoteAction;
+
+  /// No description provided for @anotherTafsirAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Tafsir'**
+  String get anotherTafsirAction;
+
+  /// No description provided for @modeAyahTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah + Tafsir'**
+  String get modeAyahTafsir;
+
+  /// No description provided for @modeAyahQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah + Quote'**
+  String get modeAyahQuote;
+
+  /// No description provided for @modeAyahTafsirQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah + Tafsir + Quote'**
+  String get modeAyahTafsirQuote;
+
+  /// No description provided for @modeQuoteAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote + Ayah'**
+  String get modeQuoteAyah;
+
+  /// No description provided for @modeRandomDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Random Discover'**
+  String get modeRandomDiscover;
+
+  /// No description provided for @relatedQuoteHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Quote Related in Meaning'**
+  String get relatedQuoteHeading;
+
+  /// No description provided for @relationReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it relates'**
+  String get relationReasonLabel;
+
+  /// No description provided for @humanQuoteDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorially verified saying — not scripture'**
+  String get humanQuoteDisclaimer;
+
+  /// No description provided for @additionalRelatedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'More Related in This Topic'**
+  String get additionalRelatedHeading;
+
+  /// No description provided for @saveShareScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Save or Share Scope'**
+  String get saveShareScopeTitle;
+
+  /// No description provided for @scopeAyahOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah only'**
+  String get scopeAyahOnly;
+
+  /// No description provided for @scopeAyahAndTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah with Tafsir'**
+  String get scopeAyahAndTafsir;
+
+  /// No description provided for @scopeAyahAndQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah with Related Quote'**
+  String get scopeAyahAndQuote;
+
+  /// No description provided for @scopeAllTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah, Tafsir & Related Quote together'**
+  String get scopeAllTogether;
+
+  /// No description provided for @dailyReflectionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Ayah & Tafsir'**
+  String get dailyReflectionBadge;
+
+  /// No description provided for @hadithGradeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get hadithGradeLabel;
+
+  /// No description provided for @hadithUnverifiedGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade not verified'**
+  String get hadithUnverifiedGrade;
+
+  /// No description provided for @dhikrRepeatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Established Count'**
+  String get dhikrRepeatLabel;
+
+  /// No description provided for @inlineTafsirHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get inlineTafsirHeading;
+
+  /// No description provided for @noInlineTafsirNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified Tafsir is recorded for this Ayah yet.'**
+  String get noInlineTafsirNotice;
+
+  /// No description provided for @hadithLibrarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse graded Hadiths with Arabic/English text & explanations'**
+  String get hadithLibrarySubtitle;
+
+  /// No description provided for @hadithSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Hadith text, title, narrator, or takhrij...'**
+  String get hadithSearchHint;
+
+  /// No description provided for @hadithFilterAllBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'All Books'**
+  String get hadithFilterAllBooks;
+
+  /// No description provided for @hadithFilterAllGrades.
+  ///
+  /// In en, this message translates to:
+  /// **'All Grades'**
+  String get hadithFilterAllGrades;
+
+  /// No description provided for @hadithFilterSahih.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahih (Authentic)'**
+  String get hadithFilterSahih;
+
+  /// No description provided for @hadithFilterHasan.
+  ///
+  /// In en, this message translates to:
+  /// **'Hasan (Sound)'**
+  String get hadithFilterHasan;
+
+  /// No description provided for @hadithFilterFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get hadithFilterFavorites;
+
+  /// No description provided for @hadithNarratorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrator'**
+  String get hadithNarratorLabel;
+
+  /// No description provided for @hadithTakhrijLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Takhrij & Attribution'**
+  String get hadithTakhrijLabel;
+
+  /// No description provided for @hadithExplanationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get hadithExplanationLabel;
+
+  /// No description provided for @hadithDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith Details'**
+  String get hadithDetailsTitle;
+
+  /// No description provided for @hadithBilingualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AR + EN'**
+  String get hadithBilingualLabel;
+
+  /// No description provided for @hadithNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching Hadiths found'**
+  String get hadithNoResultsTitle;
+
+  /// No description provided for @hadithNoResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another Arabic or English keyword or clear filters.'**
+  String get hadithNoResultsSubtitle;
+
+  /// No description provided for @wisdomVerifiedPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Primary Source'**
+  String get wisdomVerifiedPrimary;
+
+  /// No description provided for @wisdomAttributedCited.
+  ///
+  /// In en, this message translates to:
+  /// **'Attributed (Cited Reference)'**
+  String get wisdomAttributedCited;
+
+  /// No description provided for @searchLanguageFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All Languages'**
+  String get searchLanguageFilterAll;
+
+  /// No description provided for @searchLanguageFilterHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'हिन्दी (Hindi)'**
+  String get searchLanguageFilterHindi;
+
+  /// No description provided for @availableInDiscoveryBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active in Discovery'**
+  String get availableInDiscoveryBadge;
 }
 
 class _AppLocalizationsDelegate

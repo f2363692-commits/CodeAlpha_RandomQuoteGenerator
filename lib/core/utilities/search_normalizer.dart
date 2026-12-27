@@ -25,7 +25,11 @@ class SearchNormalizer {
   static final RegExp _alefVariants = RegExp(r'[أإآٱ]');
 
   // Punctuation / symbols to turn into spaces for clean FTS tokenization
-  static final RegExp _punctuation = RegExp(r'[^\p{L}\p{N}\s]', unicode: true);
+  // Keep \p{M} so Devanagari vowel marks/virama remain attached to letters.
+  static final RegExp _punctuation = RegExp(
+    r'[^\p{L}\p{M}\p{N}\s]',
+    unicode: true,
+  );
 
   static final RegExp _multiWhitespace = RegExp(r'\s+');
 
@@ -68,6 +72,21 @@ class SearchNormalizer {
   /// Normalizes mixed Arabic and English text cleanly in a single pass.
   static String normalizeMixed(String input) {
     return normalizeArabic(input);
+  }
+
+  /// Normalizes Uthmani Quranic text strictly for derived search columns and
+  /// user search queries. NEVER used to overwrite stored `text_uthmani`.
+  ///
+  /// Handles Quranic pause marks, small high signs, superscript dagger alef,
+  /// and Alif Wasla while preserving Ta Marbuta (`ة`) distinct from Ha (`ه`).
+  static String normalizeQuranSearch(String input) {
+    if (input.trim().isEmpty) return '';
+    final cleaned = input
+        .replaceAll('\u0671', 'ا') // Alif Wasla -> Alef
+        .replaceAll('\u0670', '') // Superscript Alef (dagger alef)
+        .replaceAll(RegExp(r'[\u06D6-\u06ED]'), '') // Quranic annotation signs
+        .replaceAll(RegExp(r'[\u06DF-\u06E8]'), '');
+    return normalizeArabic(cleaned);
   }
 
   /// Builds a safe FTS5 MATCH prefix query from a raw user query string.

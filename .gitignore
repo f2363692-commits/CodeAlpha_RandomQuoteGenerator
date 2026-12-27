@@ -51,3 +51,5 @@ app.*.map.json
 /backups/
 /releases/
 /android/build/
+/android/.gradle/
+/assets/raw_sources/

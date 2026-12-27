@@ -1,0 +1,3008 @@
+{
+  "schema_version": 2,
+  "dataset_version": "1.1.0-verified-thematic",
+  "licenses": [
+    {
+      "code": "cc_by_3_tanzil",
+      "name": "Creative Commons Attribution 3.0 (Tanzil Quran Text)",
+      "url": "https://tanzil.net/docs/text_license",
+      "allows_redistribution": true,
+      "requires_attribution": true,
+      "notes": "Requires exact unmodified Quranic text and attribution to Tanzil Project (tanzil.net)."
+    },
+    {
+      "code": "public_domain_classical",
+      "name": "Public Domain (Classical Islamic Works & Primary Sacred Texts)",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "allows_redistribution": true,
+      "requires_attribution": true,
+      "notes": "Classical Arabic works whose authors died centuries ago (Ibn Kathir, Bukhari, Muslim, Sunan, classical heritage)."
+    },
+    {
+      "code": "cc0_quotely_summary",
+      "name": "CC0-1.0 (Quotely Attributed Concise Summary Based on Public Domain Tafsir)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "allows_redistribution": true,
+      "requires_attribution": true,
+      "notes": "Explicitly marked is_summary=true so users always distinguish summaries from verbatim classical tafsir."
+    }
+  ],
+  "sources": [
+    {
+      "code": "quran_medina_metadata",
+      "name_ar": "بيانات سور المصحف الشريف (مصحف المدينة)",
+      "name_en": "Medina Mushaf Surah Registry",
+      "author_ar": "مجمع الملك فهد لطباعة المصحف الشريف",
+      "author_en": "King Fahd Glorious Quran Printing Complex",
+      "source_url": "https://qurancomplex.gov.sa/",
+      "bibliographic_reference": "Standard Medina Mushaf bibliographic registry (114 Surahs, 6,236 Ayat).",
+      "license_code": "public_domain_classical",
+      "dataset_version": "1.0.0",
+      "download_date": "2026-12-12",
+      "verification_status": "verified"
+    },
+    {
+      "code": "quran_tanzil_uthmani",
+      "name_ar": "القرآن الكريم — نص مصحف المدينة (Tanzil)",
+      "name_en": "Holy Quran — Medina Mushaf Text (Tanzil)",
+      "author_ar": "مشروع تنزيل (مصحف المدينة النبوية)",
+      "author_en": "Tanzil Project (Medina Mushaf)",
+      "source_url": "https://tanzil.net/",
+      "bibliographic_reference": "Tanzil verified Quran text based on KFGQPC Medina Mushaf (CC BY 3.0).",
+      "license_code": "cc_by_3_tanzil",
+      "dataset_version": "1.1",
+      "download_date": "2026-12-12",
+      "verification_status": "verified"
+    },
+    {
+      "code": "tafsir_ibn_kathir_summary",
+      "name_ar": "ملخص ميسّر مستند إلى تفسير ابن كثير",
+      "name_en": "Concise Summary Based on Tafsir Ibn Kathir",
+      "author_ar": "الإمام عماد الدين إسماعيل بن كثير (ت 774 هـ)",
+      "author_en": "Imam Isma'il ibn Kathir (d. 774 AH)",
+      "source_url": "https://ar.wikisource.org/",
+      "bibliographic_reference": "Concise attributed summaries derived from Tafsir al-Qur'an al-'Azim (Public Domain classical work).",
+      "license_code": "cc0_quotely_summary",
+      "dataset_version": "1.0.0",
+      "download_date": "2026-12-12",
+      "verification_status": "verified"
+    },
+    {
+      "code": "hadith_kutub_sittah_pd",
+      "name_ar": "المتون العربية للكتب الستة المعتمدة",
+      "name_en": "Classical Arabic Texts of the Six Hadith Books",
+      "author_ar": "أئمة الحديث الستة (البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه)",
+      "author_en": "The Six Classical Hadith Imams",
+      "source_url": "https://ar.wikisource.org/",
+      "bibliographic_reference": "Classical Arabic Hadith collections (Public Domain, authors died >1,100 years ago).",
+      "license_code": "public_domain_classical",
+      "dataset_version": "1.0.0",
+      "download_date": "2026-12-12",
+      "verification_status": "verified"
+    },
+    {
+      "code": "islamic_wisdom_classical_pd",
+      "name_ar": "كتب التراث الإسلامي الكلاسيكي (حلية الأولياء، سير أعلام النبلاء، مدارج السالكين، الزهد)",
+      "name_en": "Classical Islamic Heritage Anthologies (Public Domain)",
+      "author_ar": "أئمة وعلماء السلف والتابعين",
+      "author_en": "Classical Companions & Islamic Scholars",
+      "source_url": "https://ar.wikisource.org/",
+      "bibliographic_reference": "Primary classical Arabic books (Hilyat al-Awliya, Siyar A'lam al-Nubala, Madarij al-Salikin, Al-Zuhd, Jami' Bayan al-'Ilm).",
+      "license_code": "public_domain_classical",
+      "dataset_version": "1.0.0",
+      "download_date": "2026-12-12",
+      "verification_status": "verified"
+    },
+    {
+      "code": "adhkar_primary_sunnah_pd",
+      "name_ar": "الأذكار والأدعية من القرآن الكريم والصحيحين والسنن",
+      "name_en": "Adhkar & Duas from Primary Quran & Authentic Sunnah",
+      "author_ar": "المصادر الأولية: القرآن الكريم والصحيحان والسنن",
+      "author_en": "Primary Quran & Authentic Hadith Sources",
+      "source_url": "https://ar.wikisource.org/",
+      "bibliographic_reference": "Compiled directly from Public Domain Quranic verses and classical Hadith books with explicit takhrij.",
+      "license_code": "public_domain_classical",
+      "dataset_version": "1.0.0",
+      "download_date": "2026-12-12",
+      "verification_status": "verified"
+    }
+  ],
+  "quran_surahs": [
+    {
+      "surah_number": 1,
+      "name_ar": "الفاتحة",
+      "name_en": "The Opening",
+      "transliteration_en": "Al-Fatihah",
+      "ayah_count": 7,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 2,
+      "name_ar": "البقرة",
+      "name_en": "The Cow",
+      "transliteration_en": "Al-Baqarah",
+      "ayah_count": 286,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 3,
+      "name_ar": "آل عمران",
+      "name_en": "Family of Imran",
+      "transliteration_en": "Ali 'Imran",
+      "ayah_count": 200,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 4,
+      "name_ar": "النساء",
+      "name_en": "The Women",
+      "transliteration_en": "An-Nisa",
+      "ayah_count": 176,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 5,
+      "name_ar": "المائدة",
+      "name_en": "The Table Spread",
+      "transliteration_en": "Al-Ma'idah",
+      "ayah_count": 120,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 6,
+      "name_ar": "الأنعام",
+      "name_en": "The Cattle",
+      "transliteration_en": "Al-An'am",
+      "ayah_count": 165,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 7,
+      "name_ar": "الأعراف",
+      "name_en": "The Heights",
+      "transliteration_en": "Al-A'raf",
+      "ayah_count": 206,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 8,
+      "name_ar": "الأنفال",
+      "name_en": "The Spoils of War",
+      "transliteration_en": "Al-Anfal",
+      "ayah_count": 75,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 9,
+      "name_ar": "التوبة",
+      "name_en": "The Repentance",
+      "transliteration_en": "At-Tawbah",
+      "ayah_count": 129,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 10,
+      "name_ar": "يونس",
+      "name_en": "Jonah",
+      "transliteration_en": "Yunus",
+      "ayah_count": 109,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 11,
+      "name_ar": "هود",
+      "name_en": "Hud",
+      "transliteration_en": "Hud",
+      "ayah_count": 123,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 12,
+      "name_ar": "يوسف",
+      "name_en": "Joseph",
+      "transliteration_en": "Yusuf",
+      "ayah_count": 111,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 13,
+      "name_ar": "الرعد",
+      "name_en": "The Thunder",
+      "transliteration_en": "Ar-Ra'd",
+      "ayah_count": 43,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 14,
+      "name_ar": "إبراهيم",
+      "name_en": "Abraham",
+      "transliteration_en": "Ibrahim",
+      "ayah_count": 52,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 15,
+      "name_ar": "الحجر",
+      "name_en": "The Rocky Tract",
+      "transliteration_en": "Al-Hijr",
+      "ayah_count": 99,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 16,
+      "name_ar": "النحل",
+      "name_en": "The Bee",
+      "transliteration_en": "An-Nahl",
+      "ayah_count": 128,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 17,
+      "name_ar": "الإسراء",
+      "name_en": "The Night Journey",
+      "transliteration_en": "Al-Isra",
+      "ayah_count": 111,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 18,
+      "name_ar": "الكهف",
+      "name_en": "The Cave",
+      "transliteration_en": "Al-Kahf",
+      "ayah_count": 110,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 19,
+      "name_ar": "مريم",
+      "name_en": "Mary",
+      "transliteration_en": "Maryam",
+      "ayah_count": 98,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 20,
+      "name_ar": "طه",
+      "name_en": "Ta-Ha",
+      "transliteration_en": "Taha",
+      "ayah_count": 135,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 21,
+      "name_ar": "الأنبياء",
+      "name_en": "The Prophets",
+      "transliteration_en": "Al-Anbya",
+      "ayah_count": 112,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 22,
+      "name_ar": "الحج",
+      "name_en": "The Pilgrimage",
+      "transliteration_en": "Al-Hajj",
+      "ayah_count": 78,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 23,
+      "name_ar": "المؤمنون",
+      "name_en": "The Believers",
+      "transliteration_en": "Al-Mu'minun",
+      "ayah_count": 118,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 24,
+      "name_ar": "النور",
+      "name_en": "The Light",
+      "transliteration_en": "An-Nur",
+      "ayah_count": 64,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 25,
+      "name_ar": "الفرقان",
+      "name_en": "The Criterion",
+      "transliteration_en": "Al-Furqan",
+      "ayah_count": 77,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 26,
+      "name_ar": "الشعراء",
+      "name_en": "The Poets",
+      "transliteration_en": "Ash-Shu'ara",
+      "ayah_count": 227,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 27,
+      "name_ar": "النمل",
+      "name_en": "The Ant",
+      "transliteration_en": "An-Naml",
+      "ayah_count": 93,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 28,
+      "name_ar": "القصص",
+      "name_en": "The Stories",
+      "transliteration_en": "Al-Qasas",
+      "ayah_count": 88,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 29,
+      "name_ar": "العنكبوت",
+      "name_en": "The Spider",
+      "transliteration_en": "Al-'Ankabut",
+      "ayah_count": 69,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 30,
+      "name_ar": "الروم",
+      "name_en": "The Romans",
+      "transliteration_en": "Ar-Rum",
+      "ayah_count": 60,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 31,
+      "name_ar": "لقمان",
+      "name_en": "Luqman",
+      "transliteration_en": "Luqman",
+      "ayah_count": 34,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 32,
+      "name_ar": "السجدة",
+      "name_en": "The Prostration",
+      "transliteration_en": "As-Sajdah",
+      "ayah_count": 30,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 33,
+      "name_ar": "الأحزاب",
+      "name_en": "The Combined Forces",
+      "transliteration_en": "Al-Ahzab",
+      "ayah_count": 73,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 34,
+      "name_ar": "سبأ",
+      "name_en": "Sheba",
+      "transliteration_en": "Saba",
+      "ayah_count": 54,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 35,
+      "name_ar": "فاطر",
+      "name_en": "Originator",
+      "transliteration_en": "Fatir",
+      "ayah_count": 45,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 36,
+      "name_ar": "يس",
+      "name_en": "Ya-Sin",
+      "transliteration_en": "Ya-Sin",
+      "ayah_count": 83,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 37,
+      "name_ar": "الصافات",
+      "name_en": "Those Who Set the Ranks",
+      "transliteration_en": "As-Saffat",
+      "ayah_count": 182,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 38,
+      "name_ar": "ص",
+      "name_en": "The Letter Sad",
+      "transliteration_en": "Sad",
+      "ayah_count": 88,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 39,
+      "name_ar": "الزمر",
+      "name_en": "The Troops",
+      "transliteration_en": "Az-Zumar",
+      "ayah_count": 75,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 40,
+      "name_ar": "غافر",
+      "name_en": "The Forgiver",
+      "transliteration_en": "Ghafir",
+      "ayah_count": 85,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 41,
+      "name_ar": "فصلت",
+      "name_en": "Explained in Detail",
+      "transliteration_en": "Fussilat",
+      "ayah_count": 54,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 42,
+      "name_ar": "الشورى",
+      "name_en": "The Consultation",
+      "transliteration_en": "Ash-Shuraa",
+      "ayah_count": 53,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 43,
+      "name_ar": "الزخرف",
+      "name_en": "The Ornaments of Gold",
+      "transliteration_en": "Az-Zukhruf",
+      "ayah_count": 89,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 44,
+      "name_ar": "الدخان",
+      "name_en": "The Smoke",
+      "transliteration_en": "Ad-Dukhan",
+      "ayah_count": 59,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 45,
+      "name_ar": "الجاثية",
+      "name_en": "The Crouching",
+      "transliteration_en": "Al-Jathiyah",
+      "ayah_count": 37,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 46,
+      "name_ar": "الأحقاف",
+      "name_en": "The Wind-Curved Sandhills",
+      "transliteration_en": "Al-Ahqaf",
+      "ayah_count": 35,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 47,
+      "name_ar": "محمد",
+      "name_en": "Muhammad",
+      "transliteration_en": "Muhammad",
+      "ayah_count": 38,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 48,
+      "name_ar": "الفتح",
+      "name_en": "The Victory",
+      "transliteration_en": "Al-Fath",
+      "ayah_count": 29,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 49,
+      "name_ar": "الحجرات",
+      "name_en": "The Rooms",
+      "transliteration_en": "Al-Hujurat",
+      "ayah_count": 18,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 50,
+      "name_ar": "ق",
+      "name_en": "The Letter Qaf",
+      "transliteration_en": "Qaf",
+      "ayah_count": 45,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 51,
+      "name_ar": "الذاريات",
+      "name_en": "The Winnowing Winds",
+      "transliteration_en": "Adh-Dhariyat",
+      "ayah_count": 60,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 52,
+      "name_ar": "الطور",
+      "name_en": "The Mount",
+      "transliteration_en": "At-Tur",
+      "ayah_count": 49,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 53,
+      "name_ar": "النجم",
+      "name_en": "The Star",
+      "transliteration_en": "An-Najm",
+      "ayah_count": 62,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 54,
+      "name_ar": "القمر",
+      "name_en": "The Moon",
+      "transliteration_en": "Al-Qamar",
+      "ayah_count": 55,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 55,
+      "name_ar": "الرحمن",
+      "name_en": "The Beneficent",
+      "transliteration_en": "Ar-Rahman",
+      "ayah_count": 78,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 56,
+      "name_ar": "الواقعة",
+      "name_en": "The Inevitable",
+      "transliteration_en": "Al-Waqi'ah",
+      "ayah_count": 96,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 57,
+      "name_ar": "الحديد",
+      "name_en": "The Iron",
+      "transliteration_en": "Al-Hadid",
+      "ayah_count": 29,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 58,
+      "name_ar": "المجادلة",
+      "name_en": "The Pleading Woman",
+      "transliteration_en": "Al-Mujadila",
+      "ayah_count": 22,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 59,
+      "name_ar": "الحشر",
+      "name_en": "The Exile",
+      "transliteration_en": "Al-Hashr",
+      "ayah_count": 24,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 60,
+      "name_ar": "الممتحنة",
+      "name_en": "She That Is to Be Examined",
+      "transliteration_en": "Al-Mumtahanah",
+      "ayah_count": 13,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 61,
+      "name_ar": "الصف",
+      "name_en": "The Ranks",
+      "transliteration_en": "As-Saf",
+      "ayah_count": 14,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 62,
+      "name_ar": "الجمعة",
+      "name_en": "The Congregation",
+      "transliteration_en": "Al-Jumu'ah",
+      "ayah_count": 11,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 63,
+      "name_ar": "المنافقون",
+      "name_en": "The Hypocrites",
+      "transliteration_en": "Al-Munafiqun",
+      "ayah_count": 11,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 64,
+      "name_ar": "التغابن",
+      "name_en": "The Mutual Disillusion",
+      "transliteration_en": "At-Taghabun",
+      "ayah_count": 18,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 65,
+      "name_ar": "الطلاق",
+      "name_en": "The Divorce",
+      "transliteration_en": "At-Talaq",
+      "ayah_count": 12,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 66,
+      "name_ar": "التحريم",
+      "name_en": "The Prohibition",
+      "transliteration_en": "At-Tahrim",
+      "ayah_count": 12,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 67,
+      "name_ar": "الملك",
+      "name_en": "The Sovereignty",
+      "transliteration_en": "Al-Mulk",
+      "ayah_count": 30,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 68,
+      "name_ar": "القلم",
+      "name_en": "The Pen",
+      "transliteration_en": "Al-Qalam",
+      "ayah_count": 52,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 69,
+      "name_ar": "الحاقة",
+      "name_en": "The Reality",
+      "transliteration_en": "Al-Haqqah",
+      "ayah_count": 52,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 70,
+      "name_ar": "المعارج",
+      "name_en": "The Ascending Stairways",
+      "transliteration_en": "Al-Ma'arij",
+      "ayah_count": 44,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 71,
+      "name_ar": "نوح",
+      "name_en": "Noah",
+      "transliteration_en": "Nuh",
+      "ayah_count": 28,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 72,
+      "name_ar": "الجن",
+      "name_en": "The Jinn",
+      "transliteration_en": "Al-Jinn",
+      "ayah_count": 28,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 73,
+      "name_ar": "المزمل",
+      "name_en": "The Enshrouded One",
+      "transliteration_en": "Al-Muzzammil",
+      "ayah_count": 20,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 74,
+      "name_ar": "المدثر",
+      "name_en": "The Cloaked One",
+      "transliteration_en": "Al-Muddaththir",
+      "ayah_count": 56,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 75,
+      "name_ar": "القيامة",
+      "name_en": "The Resurrection",
+      "transliteration_en": "Al-Qiyamah",
+      "ayah_count": 40,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 76,
+      "name_ar": "الإنسان",
+      "name_en": "The Man",
+      "transliteration_en": "Al-Insan",
+      "ayah_count": 31,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 77,
+      "name_ar": "المرسلات",
+      "name_en": "The Emissaries",
+      "transliteration_en": "Al-Mursalat",
+      "ayah_count": 50,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 78,
+      "name_ar": "النبأ",
+      "name_en": "The Tidings",
+      "transliteration_en": "An-Naba",
+      "ayah_count": 40,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 79,
+      "name_ar": "النازعات",
+      "name_en": "Those Who Drag Forth",
+      "transliteration_en": "An-Nazi'at",
+      "ayah_count": 46,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 80,
+      "name_ar": "عبس",
+      "name_en": "He Frowned",
+      "transliteration_en": "'Abasa",
+      "ayah_count": 42,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 81,
+      "name_ar": "التكوير",
+      "name_en": "The Overthrowing",
+      "transliteration_en": "At-Takwir",
+      "ayah_count": 29,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 82,
+      "name_ar": "الانفطار",
+      "name_en": "The Cleaving",
+      "transliteration_en": "Al-Infitar",
+      "ayah_count": 19,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 83,
+      "name_ar": "المطففين",
+      "name_en": "The Defrauding",
+      "transliteration_en": "Al-Mutaffifin",
+      "ayah_count": 36,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 84,
+      "name_ar": "الانشقاق",
+      "name_en": "The Sundering",
+      "transliteration_en": "Al-Inshiqaq",
+      "ayah_count": 25,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 85,
+      "name_ar": "البروج",
+      "name_en": "The Mansions of the Stars",
+      "transliteration_en": "Al-Buruj",
+      "ayah_count": 22,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 86,
+      "name_ar": "الطارق",
+      "name_en": "The Nightcomer",
+      "transliteration_en": "At-Tariq",
+      "ayah_count": 17,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 87,
+      "name_ar": "الأعلى",
+      "name_en": "The Most High",
+      "transliteration_en": "Al-A'la",
+      "ayah_count": 19,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 88,
+      "name_ar": "الغاشية",
+      "name_en": "The Overwhelming",
+      "transliteration_en": "Al-Ghashiyah",
+      "ayah_count": 26,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 89,
+      "name_ar": "الفجر",
+      "name_en": "The Dawn",
+      "transliteration_en": "Al-Fajr",
+      "ayah_count": 30,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 90,
+      "name_ar": "البلد",
+      "name_en": "The City",
+      "transliteration_en": "Al-Balad",
+      "ayah_count": 20,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 91,
+      "name_ar": "الشمس",
+      "name_en": "The Sun",
+      "transliteration_en": "Ash-Shams",
+      "ayah_count": 15,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 92,
+      "name_ar": "الليل",
+      "name_en": "The Night",
+      "transliteration_en": "Al-Layl",
+      "ayah_count": 21,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 93,
+      "name_ar": "الضحى",
+      "name_en": "The Morning Hours",
+      "transliteration_en": "Ad-Duhaa",
+      "ayah_count": 11,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 94,
+      "name_ar": "الشرح",
+      "name_en": "The Relief",
+      "transliteration_en": "Ash-Sharh",
+      "ayah_count": 8,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 95,
+      "name_ar": "التين",
+      "name_en": "The Fig",
+      "transliteration_en": "At-Tin",
+      "ayah_count": 8,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 96,
+      "name_ar": "العلق",
+      "name_en": "The Clot",
+      "transliteration_en": "Al-'Alaq",
+      "ayah_count": 19,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 97,
+      "name_ar": "القدر",
+      "name_en": "The Power",
+      "transliteration_en": "Al-Qadr",
+      "ayah_count": 5,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 98,
+      "name_ar": "البينة",
+      "name_en": "The Clear Proof",
+      "transliteration_en": "Al-Bayyinah",
+      "ayah_count": 8,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 99,
+      "name_ar": "الزلزلة",
+      "name_en": "The Earthquake",
+      "transliteration_en": "Az-Zalzalah",
+      "ayah_count": 8,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 100,
+      "name_ar": "العاديات",
+      "name_en": "The Courser",
+      "transliteration_en": "Al-'Adiyat",
+      "ayah_count": 11,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 101,
+      "name_ar": "القارعة",
+      "name_en": "The Calamity",
+      "transliteration_en": "Al-Qari'ah",
+      "ayah_count": 11,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 102,
+      "name_ar": "التكاثر",
+      "name_en": "The Rivalry in World Increase",
+      "transliteration_en": "At-Takathur",
+      "ayah_count": 8,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 103,
+      "name_ar": "العصر",
+      "name_en": "The Declining Day",
+      "transliteration_en": "Al-'Asr",
+      "ayah_count": 3,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 104,
+      "name_ar": "الهمزة",
+      "name_en": "The Traducer",
+      "transliteration_en": "Al-Humazah",
+      "ayah_count": 9,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 105,
+      "name_ar": "الفيل",
+      "name_en": "The Elephant",
+      "transliteration_en": "Al-Fil",
+      "ayah_count": 5,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 106,
+      "name_ar": "قريش",
+      "name_en": "Quraysh",
+      "transliteration_en": "Quraysh",
+      "ayah_count": 4,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 107,
+      "name_ar": "الماعون",
+      "name_en": "The Small Kindnesses",
+      "transliteration_en": "Al-Ma'un",
+      "ayah_count": 7,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 108,
+      "name_ar": "الكوثر",
+      "name_en": "The Abundance",
+      "transliteration_en": "Al-Kawthar",
+      "ayah_count": 3,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 109,
+      "name_ar": "الكافرون",
+      "name_en": "The Disbelievers",
+      "transliteration_en": "Al-Kafirun",
+      "ayah_count": 6,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 110,
+      "name_ar": "النصر",
+      "name_en": "The Divine Support",
+      "transliteration_en": "An-Nasr",
+      "ayah_count": 3,
+      "revelation_type": "medinan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 111,
+      "name_ar": "المسد",
+      "name_en": "The Palm Fiber",
+      "transliteration_en": "Al-Masad",
+      "ayah_count": 5,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 112,
+      "name_ar": "الإخلاص",
+      "name_en": "The Sincerity",
+      "transliteration_en": "Al-Ikhlas",
+      "ayah_count": 4,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 113,
+      "name_ar": "الفلق",
+      "name_en": "The Daybreak",
+      "transliteration_en": "Al-Falaq",
+      "ayah_count": 5,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    },
+    {
+      "surah_number": 114,
+      "name_ar": "الناس",
+      "name_en": "Mankind",
+      "transliteration_en": "An-Nas",
+      "ayah_count": 6,
+      "revelation_type": "meccan",
+      "source_code": "quran_medina_metadata"
+    }
+  ],
+  "quran_verses": [
+    {
+      "surah_number": 1,
+      "ayah_number": 1,
+      "text_uthmani": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 1,
+      "ayah_number": 2,
+      "text_uthmani": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 1,
+      "ayah_number": 3,
+      "text_uthmani": "الرَّحْمَٰنِ الرَّحِيمِ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 1,
+      "ayah_number": 4,
+      "text_uthmani": "مَالِكِ يَوْمِ الدِّينِ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 1,
+      "ayah_number": 5,
+      "text_uthmani": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 1,
+      "ayah_number": 6,
+      "text_uthmani": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 1,
+      "ayah_number": 7,
+      "text_uthmani": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      "juz_number": 1,
+      "page_number": 1,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 2,
+      "ayah_number": 255,
+      "text_uthmani": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      "juz_number": 3,
+      "page_number": 42,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 2,
+      "ayah_number": 285,
+      "text_uthmani": "آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ",
+      "juz_number": 3,
+      "page_number": 49,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 2,
+      "ayah_number": 286,
+      "text_uthmani": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+      "juz_number": 3,
+      "page_number": 49,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 1,
+      "text_uthmani": "وَالضُّحَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 2,
+      "text_uthmani": "وَاللَّيْلِ إِذَا سَجَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 3,
+      "text_uthmani": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 4,
+      "text_uthmani": "وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 5,
+      "text_uthmani": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 6,
+      "text_uthmani": "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 7,
+      "text_uthmani": "وَوَجَدَكَ ضَالًّا فَهَدَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 8,
+      "text_uthmani": "وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 9,
+      "text_uthmani": "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 10,
+      "text_uthmani": "وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 93,
+      "ayah_number": 11,
+      "text_uthmani": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 1,
+      "text_uthmani": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 2,
+      "text_uthmani": "وَوَضَعْنَا عَنْكَ وِزْرَكَ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 3,
+      "text_uthmani": "الَّذِي أَنْقَضَ ظَهْرَكَ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 4,
+      "text_uthmani": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 5,
+      "text_uthmani": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 6,
+      "text_uthmani": "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 7,
+      "text_uthmani": "فَإِذَا فَرَغْتَ فَانْصَبْ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 94,
+      "ayah_number": 8,
+      "text_uthmani": "وَإِلَىٰ رَبِّكَ فَارْغَبْ",
+      "juz_number": 30,
+      "page_number": 596,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 103,
+      "ayah_number": 1,
+      "text_uthmani": "وَالْعَصْرِ",
+      "juz_number": 30,
+      "page_number": 601,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 103,
+      "ayah_number": 2,
+      "text_uthmani": "إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ",
+      "juz_number": 30,
+      "page_number": 601,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 103,
+      "ayah_number": 3,
+      "text_uthmani": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+      "juz_number": 30,
+      "page_number": 601,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 108,
+      "ayah_number": 1,
+      "text_uthmani": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+      "juz_number": 30,
+      "page_number": 602,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 108,
+      "ayah_number": 2,
+      "text_uthmani": "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+      "juz_number": 30,
+      "page_number": 602,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 108,
+      "ayah_number": 3,
+      "text_uthmani": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+      "juz_number": 30,
+      "page_number": 602,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 109,
+      "ayah_number": 1,
+      "text_uthmani": "قُلْ يَا أَيُّهَا الْكَافِرُونَ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 109,
+      "ayah_number": 2,
+      "text_uthmani": "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 109,
+      "ayah_number": 3,
+      "text_uthmani": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 109,
+      "ayah_number": 4,
+      "text_uthmani": "وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 109,
+      "ayah_number": 5,
+      "text_uthmani": "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 109,
+      "ayah_number": 6,
+      "text_uthmani": "لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 110,
+      "ayah_number": 1,
+      "text_uthmani": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 110,
+      "ayah_number": 2,
+      "text_uthmani": "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 110,
+      "ayah_number": 3,
+      "text_uthmani": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا",
+      "juz_number": 30,
+      "page_number": 603,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 112,
+      "ayah_number": 1,
+      "text_uthmani": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 112,
+      "ayah_number": 2,
+      "text_uthmani": "اللَّهُ الصَّمَدُ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 112,
+      "ayah_number": 3,
+      "text_uthmani": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 112,
+      "ayah_number": 4,
+      "text_uthmani": "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 113,
+      "ayah_number": 1,
+      "text_uthmani": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 113,
+      "ayah_number": 2,
+      "text_uthmani": "مِنْ شَرِّ مَا خَلَقَ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 113,
+      "ayah_number": 3,
+      "text_uthmani": "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 113,
+      "ayah_number": 4,
+      "text_uthmani": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 113,
+      "ayah_number": 5,
+      "text_uthmani": "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 114,
+      "ayah_number": 1,
+      "text_uthmani": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 114,
+      "ayah_number": 2,
+      "text_uthmani": "مَلِكِ النَّاسِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 114,
+      "ayah_number": 3,
+      "text_uthmani": "إِلَٰهِ النَّاسِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 114,
+      "ayah_number": 4,
+      "text_uthmani": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 114,
+      "ayah_number": 5,
+      "text_uthmani": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    },
+    {
+      "surah_number": 114,
+      "ayah_number": 6,
+      "text_uthmani": "مِنَ الْجِنَّةِ وَالنَّاسِ",
+      "juz_number": 30,
+      "page_number": 604,
+      "source_code": "quran_tanzil_uthmani"
+    }
+  ],
+  "tafsir_sources": [
+    {
+      "id": 1,
+      "slug": "ibn_kathir_summary",
+      "name_ar": "ملخص مستند إلى تفسير ابن كثير",
+      "name_en": "Concise Summary (Based on Ibn Kathir)",
+      "scholar_ar": "الإمام ابن كثير (ت 774 هـ)",
+      "scholar_en": "Imam Ibn Kathir (d. 774 AH)",
+      "book_title_ar": "تفسير القرآن العظيم (ملخص ميسّر)",
+      "is_summary": true,
+      "source_code": "tafsir_ibn_kathir_summary"
+    }
+  ],
+  "quran_tafsir": [
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 1,
+      "ayah_number": 2,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: الثناء على الله تعالى بجميع صفات الكمال ونعمه الظاهرة والباطنة؛ فهو رب العالمين ومالكهم ومدبر شؤونهم.",
+      "volume": "1",
+      "page_number": "124"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 1,
+      "ayah_number": 5,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: نخصّك وحدك بالعبادة فلا نعبد غيرك، ونخصّك وحدك بالاستعانة في جميع أمورنا؛ فالعبادة غاية والاستعانة وسيلة إليها.",
+      "volume": "1",
+      "page_number": "134"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 1,
+      "ayah_number": 6,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: سؤال الله الثبات والتوفيق والإرشاد إلى الطريق الواضح الذي لا اعوجاج فيه، وهو الإسلام واتباع الحق.",
+      "volume": "1",
+      "page_number": "136"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 2,
+      "ayah_number": 255,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: أعظم آية في كتاب الله، تشتمل على توحيد الله وكمال حياته وقيوميته وعلمه المحيط وملكه الواسع، وأنه لا يغفل ولا يعجزه حفظ السماوات والأرض.",
+      "volume": "1",
+      "page_number": "678"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 2,
+      "ayah_number": 286,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: بيان رحمة الله بعباده وأنه لا يكلف أحداً فوق طاقته، وتعليم المؤمنين الدعاء بالعفو والمغفرة والرحمة والنصر.",
+      "volume": "1",
+      "page_number": "734"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 94,
+      "ayah_number": 5,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: بشارة إلهية عظيمة بأن مع الشدة والضيق فرجاً ويسراً قريباً، وقد تكررت البشارة لتأكيد أن اليسر يغلب العسر.",
+      "volume": "8",
+      "page_number": "432"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 103,
+      "ayah_number": 3,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: استثنى الله من الخسران من جمع أربع صفات: الإيمان بالله، والعمل الصالح، والتواصي بالحق، والتواصي بالصبر على الطاعة والأقدار.",
+      "volume": "8",
+      "page_number": "479"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 112,
+      "ayah_number": 1,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: سورة الإخلاص تقرر وحدانية الله المطلقة، فهو الأحد الفرد الصمد الذي تقصده الخلائق في حوائجها، المنزه عن الولد والوالد والمثيل.",
+      "volume": "8",
+      "page_number": "527"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 113,
+      "ayah_number": 1,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: أمر بالاستعاذة برب الصبح من شرور المخلوقات، ومن شر الليل إذا أظلم، ومن شر السحر والحسد.",
+      "volume": "8",
+      "page_number": "531"
+    },
+    {
+      "tafsir_source_slug": "ibn_kathir_summary",
+      "surah_number": 114,
+      "ayah_number": 1,
+      "tafsir_text": "ملخص مستند إلى تفسير ابن كثير: استعاذة برب الناس ومالكهم وإلههم من شر الشيطان الذي يوسوس في الصدور ويخنس عند ذكر الله.",
+      "volume": "8",
+      "page_number": "535"
+    }
+  ],
+  "hadith_books": [
+    {
+      "id": 1,
+      "slug": "bukhari",
+      "name_ar": "صحيح البخاري",
+      "name_en": "Sahih al-Bukhari",
+      "author_ar": "الإمام محمد بن إسماعيل البخاري (ت 256 هـ)",
+      "author_en": "Imam al-Bukhari",
+      "source_code": "hadith_kutub_sittah_pd"
+    },
+    {
+      "id": 2,
+      "slug": "muslim",
+      "name_ar": "صحيح مسلم",
+      "name_en": "Sahih Muslim",
+      "author_ar": "الإمام مسلم بن الحجاج النيسابوري (ت 261 هـ)",
+      "author_en": "Imam Muslim",
+      "source_code": "hadith_kutub_sittah_pd"
+    },
+    {
+      "id": 3,
+      "slug": "abudawud",
+      "name_ar": "سنن أبي داود",
+      "name_en": "Sunan Abi Dawud",
+      "author_ar": "الإمام أبو داود السجستاني (ت 275 هـ)",
+      "author_en": "Imam Abu Dawud",
+      "source_code": "hadith_kutub_sittah_pd"
+    },
+    {
+      "id": 4,
+      "slug": "tirmidhi",
+      "name_ar": "جامع الترمذي",
+      "name_en": "Jami' al-Tirmidhi",
+      "author_ar": "الإمام أبو عيسى الترمذي (ت 279 هـ)",
+      "author_en": "Imam al-Tirmidhi",
+      "source_code": "hadith_kutub_sittah_pd"
+    },
+    {
+      "id": 5,
+      "slug": "nasai",
+      "name_ar": "سنن النسائي",
+      "name_en": "Sunan al-Nasa'i",
+      "author_ar": "الإمام أحمد بن شعيب النسائي (ت 303 هـ)",
+      "author_en": "Imam al-Nasa'i",
+      "source_code": "hadith_kutub_sittah_pd"
+    },
+    {
+      "id": 6,
+      "slug": "ibnmajah",
+      "name_ar": "سنن ابن ماجه",
+      "name_en": "Sunan Ibn Majah",
+      "author_ar": "الإمام محمد بن يزيد ابن ماجه (ت 273 هـ)",
+      "author_en": "Imam Ibn Majah",
+      "source_code": "hadith_kutub_sittah_pd"
+    }
+  ],
+  "hadiths": [
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "1",
+      "chapter_ar": "بدء الوحي",
+      "chapter_en": "Revelation",
+      "narrator_ar": "عمر بن الخطاب رضي الله عنه",
+      "narrator_en": "Umar ibn al-Khattab",
+      "hadith_text_ar": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.",
+      "takhrij_ar": "أخرجه البخاري (1)، ومسلم (1907).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (1) وصحيح مسلم (1907)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "8",
+      "chapter_ar": "الإيمان",
+      "chapter_en": "Faith",
+      "narrator_ar": "عبد الله بن عمر رضي الله عنهما",
+      "narrator_en": "Abdullah ibn Umar",
+      "hadith_text_ar": "بُنِيَ الإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَالحَجِّ، وَصَوْمِ رَمَضَانَ.",
+      "takhrij_ar": "أخرجه البخاري (8)، ومسلم (16).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (8) وصحيح مسلم (16)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "13",
+      "chapter_ar": "الإيمان",
+      "chapter_en": "Faith",
+      "narrator_ar": "أنس بن مالك رضي الله عنه",
+      "narrator_en": "Anas ibn Malik",
+      "hadith_text_ar": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ.",
+      "takhrij_ar": "أخرجه البخاري (13)، ومسلم (45).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (13) وصحيح مسلم (45)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "69",
+      "chapter_ar": "العلم",
+      "chapter_en": "Knowledge",
+      "narrator_ar": "أنس بن مالك رضي الله عنه",
+      "narrator_en": "Anas ibn Malik",
+      "hadith_text_ar": "يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا.",
+      "takhrij_ar": "أخرجه البخاري (69)، ومسلم (1734).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (69) وصحيح مسلم (1734)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "893",
+      "chapter_ar": "الجمعة",
+      "chapter_en": "Friday Prayer",
+      "narrator_ar": "عبد الله بن عمر رضي الله عنهما",
+      "narrator_en": "Abdullah ibn Umar",
+      "hadith_text_ar": "أَلَا كُلُّكُمْ رَاعٍ، وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ.",
+      "takhrij_ar": "أخرجه البخاري (893)، ومسلم (1829).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (893) وصحيح مسلم (1829)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "1283",
+      "chapter_ar": "الجنائز",
+      "chapter_en": "Funerals",
+      "narrator_ar": "أنس بن مالك رضي الله عنه",
+      "narrator_en": "Anas ibn Malik",
+      "hadith_text_ar": "إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى.",
+      "takhrij_ar": "أخرجه البخاري (1283)، ومسلم (926).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (1283) وصحيح مسلم (926)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "5027",
+      "chapter_ar": "فضائل القرآن",
+      "chapter_en": "Virtues of the Quran",
+      "narrator_ar": "عثمان بن عفان رضي الله عنه",
+      "narrator_en": "Uthman ibn Affan",
+      "hadith_text_ar": "خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ.",
+      "takhrij_ar": "أخرجه البخاري (5027).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام البخاري",
+          "graded_by_en": "Imam al-Bukhari",
+          "grading_source_ref": "صحيح البخاري (5027)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "6013",
+      "chapter_ar": "الأدب",
+      "chapter_en": "Good Manners",
+      "narrator_ar": "جرير بن عبد الله رضي الله عنه",
+      "narrator_en": "Jarir ibn Abdullah",
+      "hadith_text_ar": "لَا يَرْحَمُ اللَّهُ مَنْ لَا يَرْحَمُ النَّاسَ.",
+      "takhrij_ar": "أخرجه البخاري (6013)، ومسلم (2319).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (6013) وصحيح مسلم (2319)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "6018",
+      "chapter_ar": "الأدب",
+      "chapter_en": "Good Manners",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "narrator_en": "Abu Hurayrah",
+      "hadith_text_ar": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَاليَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ.",
+      "takhrij_ar": "أخرجه البخاري (6018)، ومسلم (47).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (6018) وصحيح مسلم (47)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "6114",
+      "chapter_ar": "الأدب",
+      "chapter_en": "Good Manners",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "narrator_en": "Abu Hurayrah",
+      "hadith_text_ar": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الغَضَبِ.",
+      "takhrij_ar": "أخرجه البخاري (6114)، ومسلم (2609).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (6114) وصحيح مسلم (2609)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "6412",
+      "chapter_ar": "الرقاق",
+      "chapter_en": "Heart-Softening Traditions",
+      "narrator_ar": "عبد الله بن عباس رضي الله عنهما",
+      "narrator_en": "Ibn Abbas",
+      "hadith_text_ar": "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالفَرَاغُ.",
+      "takhrij_ar": "أخرجه البخاري (6412).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام البخاري",
+          "graded_by_en": "Imam al-Bukhari",
+          "grading_source_ref": "صحيح البخاري (6412)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "6464",
+      "chapter_ar": "الرقاق",
+      "chapter_en": "Heart-Softening Traditions",
+      "narrator_ar": "عائشة رضي الله عنها",
+      "narrator_en": "Aisha bint Abi Bakr",
+      "hadith_text_ar": "أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ.",
+      "takhrij_ar": "أخرجه البخاري (6464)، ومسلم (783).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (6464) وصحيح مسلم (783)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "55",
+      "chapter_ar": "الإيمان",
+      "chapter_en": "Faith",
+      "narrator_ar": "تميم الداري رضي الله عنه",
+      "narrator_en": "Tamim al-Dari",
+      "hadith_text_ar": "الدِّينُ النَّصِيحَةُ، قُلْنَا: لِمَنْ؟ قَالَ: لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلِأَئِمَّةِ المُسْلِمِينَ وَعَامَّتِهِمْ.",
+      "takhrij_ar": "أخرجه مسلم (55).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (55)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "223",
+      "chapter_ar": "الطهارة",
+      "chapter_en": "Purification",
+      "narrator_ar": "أبو مالك الأشعري رضي الله عنه",
+      "narrator_en": "Abu Malik al-Ash'ari",
+      "hadith_text_ar": "الطُّهُورُ شَطْرُ الإِيمَانِ، وَالحَمْدُ لِلَّهِ تَمْلَأُ المِيزَانَ، وَسُبْحَانَ اللَّهِ وَالحَمْدُ لِلَّهِ تَمْلَآنِ مَا بَيْنَ السَّمَاوَاتِ وَالأَرْضِ، وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ.",
+      "takhrij_ar": "أخرجه مسلم (223).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (223)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "2564",
+      "chapter_ar": "البر والصلة والآداب",
+      "chapter_en": "Virtue and Good Manners",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "narrator_en": "Abu Hurayrah",
+      "hadith_text_ar": "إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ.",
+      "takhrij_ar": "أخرجه مسلم (2564).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (2564)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "2588",
+      "chapter_ar": "البر والصلة والآداب",
+      "chapter_en": "Virtue and Good Manners",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "narrator_en": "Abu Hurayrah",
+      "hadith_text_ar": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ.",
+      "takhrij_ar": "أخرجه مسلم (2588).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (2588)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "2593",
+      "chapter_ar": "البر والصلة والآداب",
+      "chapter_en": "Virtue and Good Manners",
+      "narrator_ar": "عائشة رضي الله عنها",
+      "narrator_en": "Aisha bint Abi Bakr",
+      "hadith_text_ar": "إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ، وَيُعْطِي عَلَى الرِّفْقِ مَا لَا يُعْطِي عَلَى العُنْفِ.",
+      "takhrij_ar": "أخرجه مسلم (2593).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (2593)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "2699",
+      "chapter_ar": "الذكر والدعاء",
+      "chapter_en": "Remembrance and Supplication",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "narrator_en": "Abu Hurayrah",
+      "hadith_text_ar": "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الجَنَّةِ.",
+      "takhrij_ar": "أخرجه مسلم (2699).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (2699)"
+        }
+      ]
+    },
+    {
+      "book_slug": "muslim",
+      "hadith_number": "2999",
+      "chapter_ar": "الزهد والرقائق",
+      "chapter_en": "Zuhd",
+      "narrator_ar": "صهيب الرومي رضي الله عنه",
+      "narrator_en": "Suhayb al-Rumi",
+      "hadith_text_ar": "عَجَبًا لِأَمْرِ المُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، وَلَيْسَ ذَاكَ لِأَحَدٍ إِلَّا لِلْمُؤْمِنِ: إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ.",
+      "takhrij_ar": "أخرجه مسلم (2999).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح",
+          "grade_en": "Sahih",
+          "graded_by_ar": "الإمام مسلم",
+          "graded_by_en": "Imam Muslim",
+          "grading_source_ref": "صحيح مسلم (2999)"
+        }
+      ]
+    },
+    {
+      "book_slug": "bukhari",
+      "hadith_number": "5971",
+      "chapter_ar": "الأدب",
+      "chapter_en": "Good Manners",
+      "narrator_ar": "أبو هريرة رضي الله عنه",
+      "narrator_en": "Abu Hurayrah",
+      "hadith_text_ar": "جَاءَ رَجُلٌ إِلَى رَسُولِ اللَّهِ ﷺ فَقَالَ: يَا رَسُولَ اللَّهِ، مَنْ أَحَقُّ النَّاسِ بِحُسْنِ صَحَابَتِي؟ قَالَ: «أُمُّكَ» قَالَ: ثُمَّ مَنْ؟ قَالَ: «ثُمَّ أُمُّكَ» قَالَ: ثُمَّ مَنْ؟ قَالَ: «ثُمَّ أُمُّكَ» قَالَ: ثُمَّ مَنْ؟ قَالَ: «ثُمَّ أَبُوكَ».",
+      "takhrij_ar": "أخرجه البخاري (5971)، ومسلم (2548).",
+      "gradings": [
+        {
+          "grade_ar": "صحيح (متفق عليه)",
+          "grade_en": "Sahih (Agreed Upon)",
+          "graded_by_ar": "الإمام البخاري والإمام مسلم",
+          "graded_by_en": "Imam al-Bukhari & Imam Muslim",
+          "grading_source_ref": "صحيح البخاري (5971) وصحيح مسلم (2548)"
+        }
+      ]
+    }
+  ],
+  "islamic_wisdom_categories": [
+    {
+      "id": 1,
+      "slug": "ikhlas",
+      "name_ar": "الإخلاص",
+      "name_en": "Sincerity",
+      "icon": "auto_awesome",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "sabr",
+      "name_ar": "الصبر",
+      "name_en": "Patience",
+      "icon": "hourglass_empty",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "tawakkul",
+      "name_ar": "التوكل",
+      "name_en": "Reliance on Allah",
+      "icon": "shield",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "ilm",
+      "name_ar": "العلم وطلب العلم",
+      "name_en": "Knowledge",
+      "icon": "school",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "slug": "akhlaq",
+      "name_ar": "الأخلاق وحسن التعامل",
+      "name_en": "Good Character",
+      "icon": "group",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "slug": "rahmah",
+      "name_ar": "الرحمة",
+      "name_en": "Mercy",
+      "icon": "favorite",
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "slug": "birr",
+      "name_ar": "بر الوالدين",
+      "name_en": "Honoring Parents",
+      "icon": "spa",
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "slug": "zuhd",
+      "name_ar": "الزهد",
+      "name_en": "Detachment (Zuhd)",
+      "icon": "wb_sunny",
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "slug": "amal",
+      "name_ar": "العمل الصالح",
+      "name_en": "Righteous Deeds",
+      "icon": "bolt",
+      "sort_order": 9
+    },
+    {
+      "id": 10,
+      "slug": "hikmah",
+      "name_ar": "المواعظ والحكم",
+      "name_en": "Reflections & Advice",
+      "icon": "menu_book",
+      "sort_order": 10
+    }
+  ],
+  "islamic_sayings": [
+    {
+      "id": 500001,
+      "category_slug": "ikhlas",
+      "saying_text_ar": "حَاسِبُوا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوا، وَزِنُوا أَعْمَالَكُمْ قَبْلَ أَنْ تُوزَنَ عَلَيْكُمْ.",
+      "speaker_ar": "عمر بن الخطاب رضي الله عنه",
+      "speaker_en": "Umar ibn al-Khattab",
+      "book_title_ar": "الزهد للإمام أحمد / مصنف ابن أبي شيبة",
+      "volume_page": "مصنف ابن أبي شيبة (34459)",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500002,
+      "category_slug": "sabr",
+      "saying_text_ar": "وَجَدْنَا خَيْرَ عَيْشِنَا بِالصَّبْرِ.",
+      "speaker_ar": "عمر بن الخطاب رضي الله عنه",
+      "speaker_en": "Umar ibn al-Khattab",
+      "book_title_ar": "صحيح البخاري (معلقاً في كتاب الرقاق)",
+      "volume_page": "كتاب الرقاق، باب الصبر عن محارم الله",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500003,
+      "category_slug": "ilm",
+      "saying_text_ar": "تَفَقَّهُوا قَبْلَ أَنْ تُسَوَّدُوا.",
+      "speaker_ar": "عمر بن الخطاب رضي الله عنه",
+      "speaker_en": "Umar ibn al-Khattab",
+      "book_title_ar": "صحيح البخاري (معلقاً في كتاب العلم)",
+      "volume_page": "كتاب العلم، باب الاغتباط في العلم والحكمة",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500004,
+      "category_slug": "amal",
+      "saying_text_ar": "ارْتَحَلَتِ الدُّنْيَا مُدْبِرَةً، وَارْتَحَلَتِ الآخِرَةُ مُقْبِلَةً، وَلِكُلِّ وَاحِدَةٍ مِنْهُمَا بَنُونَ، فَكُونُوا مِنْ أَبْنَاءِ الآخِرَةِ وَلَا تَكُونُوا مِنْ أَبْنَاءِ الدُّنْيَا، فَإِنَّ اليَوْمَ عَمَلٌ وَلَا حِسَابَ، وَغَدًا حِسَابٌ وَلَا عَمَلَ.",
+      "speaker_ar": "علي بن أبي طالب رضي الله عنه",
+      "speaker_en": "Ali ibn Abi Talib",
+      "book_title_ar": "صحيح البخاري (معلقاً في كتاب الرقاق)",
+      "volume_page": "كتاب الرقاق، باب في الأمل وطوله",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500005,
+      "category_slug": "ilm",
+      "saying_text_ar": "لَيْسَ العِلْمُ بِكَثْرَةِ الرِّوَايَةِ، وَلَكِنَّ العِلْمَ الخَشْيَةُ.",
+      "speaker_ar": "عبد الله بن مسعود رضي الله عنه",
+      "speaker_en": "Abdullah ibn Mas'ud",
+      "book_title_ar": "حلية الأولياء لأبي نعيم",
+      "volume_page": "ج1، ص131",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500006,
+      "category_slug": "hikmah",
+      "saying_text_ar": "يَا ابْنَ آدَمَ، إِنَّمَا أَنْتَ أَيَّامٌ، كُلَّمَا ذَهَبَ يَوْمٌ ذَهَبَ بَعْضُكَ.",
+      "speaker_ar": "الحسن البصري رحمه الله",
+      "speaker_en": "Al-Hasan al-Basri",
+      "book_title_ar": "حلية الأولياء لأبي نعيم",
+      "volume_page": "ج2، ص148",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500007,
+      "category_slug": "akhlaq",
+      "saying_text_ar": "رَحِمَ اللَّهُ عَبْدًا قَالَ خَيْرًا فَغَنِمَ، أَوْ سَكَتَ عَنْ سُوءٍ فَسَلِمَ.",
+      "speaker_ar": "الحسن البصري رحمه الله",
+      "speaker_en": "Al-Hasan al-Basri",
+      "book_title_ar": "الزهد لابن المبارك",
+      "volume_page": "باب الصمت وحفظ اللسان",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500008,
+      "category_slug": "ikhlas",
+      "saying_text_ar": "تَرْكُ العَمَلِ لِأَجْلِ النَّاسِ رِيَاءٌ، وَالعَمَلُ لِأَجْلِ النَّاسِ شِرْكٌ، وَالإِخْلَاصُ أَنْ يُعَافِيَكَ اللَّهُ مِنْهُمَا.",
+      "speaker_ar": "الفضيل بن عياض رحمه الله",
+      "speaker_en": "Al-Fudayl ibn 'Iyad",
+      "book_title_ar": "شعب الإيمان للبيهقي / سير أعلام النبلاء",
+      "volume_page": "سير أعلام النبلاء (ج8، ص427)",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500009,
+      "category_slug": "ilm",
+      "saying_text_ar": "لَيْسَ العِلْمُ مَا حُفِظَ، العِلْمُ مَا نَفَعَ.",
+      "speaker_ar": "الإمام الشافعي رحمه الله",
+      "speaker_en": "Imam al-Shafi'i",
+      "book_title_ar": "سير أعلام النبلاء للذهبي",
+      "volume_page": "ج10، ص89",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500010,
+      "category_slug": "zuhd",
+      "saying_text_ar": "لَيْسَ الزُّهْدُ فِي الدُّنْيَا بِتَحْرِيمِ الحَلَالِ وَلَا إِضَاعَةِ المَالِ، وَلَكِنَّ الزُّهْدَ أَنْ تَكُونَ بِمَا فِي يَدِ اللَّهِ أَوْثَقَ مِنْكَ بِمَا فِي يَدَيْكَ.",
+      "speaker_ar": "سفيان الثوري رحمه الله",
+      "speaker_en": "Sufyan al-Thawri",
+      "book_title_ar": "جامع العلوم والحكم لابن رجب",
+      "volume_page": "شرح الحديث الحادي والثلاثين",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500011,
+      "category_slug": "tawakkul",
+      "saying_text_ar": "التَّوَكُّلُ نِصْفُ الدِّينِ، وَالنِّصْفُ الثَّانِي الإِنَابَةُ.",
+      "speaker_ar": "ابن قيم الجوزية رحمه الله",
+      "speaker_en": "Ibn al-Qayyim",
+      "book_title_ar": "مدارج السالكين",
+      "volume_page": "ج2، منزلة التوكل",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500012,
+      "category_slug": "rahmah",
+      "saying_text_ar": "الشَّرِيعَةُ مَبْنَاهَا وَأَسَاسُهَا عَلَى الحِكَمِ وَمَصَالِحِ العِبَادِ فِي المَعَاشِ وَالمَعَادِ، وَهِيَ عَدْلٌ كُلُّهَا، وَرَحْمَةٌ كُلُّهَا، وَمَصَالِحُ كُلُّهَا، وَحِكْمَةٌ كُلُّهَا.",
+      "speaker_ar": "ابن قيم الجوزية رحمه الله",
+      "speaker_en": "Ibn al-Qayyim",
+      "book_title_ar": "إعلام الموقعين عن رب العالمين",
+      "volume_page": "ج3، ص11",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500013,
+      "category_slug": "birr",
+      "saying_text_ar": "بِرُّ الوَالِدَيْنِ كَفَّارَةٌ لِلْكَبَائِرِ.",
+      "speaker_ar": "الإمام أحمد بن حنبل رحمه الله",
+      "speaker_en": "Imam Ahmad ibn Hanbal",
+      "book_title_ar": "الآداب الشرعية لابن مفلح",
+      "volume_page": "فصل في بر الوالدين",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500014,
+      "category_slug": "sabr",
+      "saying_text_ar": "الصَّبْرُ عَلَى الطَّاعَةِ، وَالصَّبْرُ عَنِ المَعْصِيَةِ، وَالصَّبْرُ عَلَى أَقْدَارِ اللَّهِ المُؤْلِمَةِ.",
+      "speaker_ar": "ابن قيم الجوزية رحمه الله",
+      "speaker_en": "Ibn al-Qayyim",
+      "book_title_ar": "عدة الصابرين وذخيرة الشاكرين",
+      "volume_page": "الباب الثالث: أقسام الصبر",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    },
+    {
+      "id": 500015,
+      "category_slug": "akhlaq",
+      "saying_text_ar": "لَا يَتِمُّ حُسْنُ الخُلُقِ إِلَّا بِكَفِّ الأَذَى، وَبَذْلِ النَّدَى، وَطَلَاقَةِ الوَجْهِ.",
+      "speaker_ar": "عبد الله بن المبارك رحمه الله",
+      "speaker_en": "Abdullah ibn al-Mubarak",
+      "book_title_ar": "جامع الترمذي (في تفسير حسن الخلق)",
+      "volume_page": "أبواب البر والصلة (تحت حديث 2005)",
+      "attribution_status": "verified",
+      "source_code": "islamic_wisdom_classical_pd"
+    }
+  ],
+  "adhkar_categories": [
+    {
+      "id": 1,
+      "slug": "morning",
+      "name_ar": "أذكار الصباح",
+      "name_en": "Morning Adhkar",
+      "icon": "wb_sunny",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "evening",
+      "name_ar": "أذكار المساء",
+      "name_en": "Evening Adhkar",
+      "icon": "spa",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "sleep",
+      "name_ar": "أذكار النوم",
+      "name_en": "Before Sleep",
+      "icon": "hourglass_empty",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "waking",
+      "name_ar": "أذكار الاستيقاظ",
+      "name_en": "Upon Waking",
+      "icon": "bolt",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "slug": "prayer",
+      "name_ar": "أذكار الصلاة",
+      "name_en": "During Prayer",
+      "icon": "flag",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "slug": "after_prayer",
+      "name_ar": "أذكار ما بعد الصلاة",
+      "name_en": "After Prayer",
+      "icon": "auto_awesome",
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "slug": "quranic_duas",
+      "name_ar": "أدعية قرآنية",
+      "name_en": "Quranic Duas",
+      "icon": "menu_book",
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "slug": "prophetic_duas",
+      "name_ar": "أدعية نبوية",
+      "name_en": "Prophetic Duas",
+      "icon": "favorite",
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "slug": "general",
+      "name_ar": "أذكار عامة",
+      "name_en": "General Adhkar",
+      "icon": "shield",
+      "sort_order": 9
+    }
+  ],
+  "adhkar": [
+    {
+      "id": 601001,
+      "category_slug": "morning",
+      "text_ar": "أَصْبَحْنَا وَأَصْبَحَ المُلْكُ لِلَّهِ، وَالحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (2723) من حديث ابن مسعود رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": 1,
+      "occasion_ar": "في الصباح",
+      "brief_note_ar": "من أذكار الصباح الثابتة في صحيح مسلم.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 601002,
+      "category_slug": "morning",
+      "text_ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+      "source_ar": "صحيح البخاري",
+      "takhrij_ar": "أخرجه البخاري (6306) من حديث شداد بن أوس رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه البخاري)",
+      "repeat_count": 1,
+      "occasion_ar": "سيد الاستغفار — صباحاً ومساءً",
+      "brief_note_ar": "سيد الاستغفار الثابت في صحيح البخاري.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 601003,
+      "category_slug": "morning",
+      "text_ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (2692) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": 100,
+      "occasion_ar": "صباحاً ومساءً",
+      "brief_note_ar": "ثبت تكراره مائة مرة حين يصبح وحين يمسي.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 602001,
+      "category_slug": "evening",
+      "text_ar": "أَمْسَيْنَا وَأَمْسَى المُلْكُ لِلَّهِ، وَالحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (2723) من حديث ابن مسعود رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": 1,
+      "occasion_ar": "في المساء",
+      "brief_note_ar": "من أذكار المساء الثابتة في صحيح مسلم.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 602002,
+      "category_slug": "evening",
+      "text_ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (2709) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": 3,
+      "occasion_ar": "في المساء وعند نزول منزل",
+      "brief_note_ar": "ثبت في صحيح مسلم قوله ثلاثاً حين يمسي.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 603001,
+      "category_slug": "sleep",
+      "text_ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+      "source_ar": "صحيح البخاري",
+      "takhrij_ar": "أخرجه البخاري (6324) من حديث حذيفة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه البخاري)",
+      "repeat_count": 1,
+      "occasion_ar": "عند أخذ المضجع للنوم",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 603002,
+      "category_slug": "sleep",
+      "text_ar": "قراءة آية الكرسي (البقرة: 255) عند النوم.",
+      "source_ar": "صحيح البخاري",
+      "takhrij_ar": "أخرجه البخاري (2311) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه البخاري)",
+      "repeat_count": 1,
+      "occasion_ar": "عند النوم",
+      "brief_note_ar": "لا يزال عليه من الله حافظ ولا يقربه شيطان حتى يصبح.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 603003,
+      "category_slug": "sleep",
+      "text_ar": "سُبْحَانَ اللَّهِ (33) ، وَالحَمْدُ لِلَّهِ (33) ، وَاللَّهُ أَكْبَرُ (34).",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (3705)، ومسلم (2727) من حديث علي رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": 33,
+      "occasion_ar": "عند النوم",
+      "brief_note_ar": "التسبيح والتحميد ثلاثاً وثلاثين والتكبير أربعاً وثلاثين.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 604001,
+      "category_slug": "waking",
+      "text_ar": "الحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.",
+      "source_ar": "صحيح البخاري",
+      "takhrij_ar": "أخرجه البخاري (6312) من حديث حذيفة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه البخاري)",
+      "repeat_count": 1,
+      "occasion_ar": "عند الاستيقاظ من النوم",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 605001,
+      "category_slug": "prayer",
+      "text_ar": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي.",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (794)، ومسلم (484) من حديث عائشة رضي الله عنها.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": null,
+      "occasion_ar": "في الركوع والسجود",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 605002,
+      "category_slug": "prayer",
+      "text_ar": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ المَشْرِقِ وَالمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسِ.",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (744)، ومسلم (598) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": 1,
+      "occasion_ar": "دعاء الاستفتاح في الصلاة",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 606001,
+      "category_slug": "after_prayer",
+      "text_ar": "أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (591) من حديث ثوبان رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": 3,
+      "occasion_ar": "عقب السلام من الصلاة المكتوبة",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 606002,
+      "category_slug": "after_prayer",
+      "text_ar": "سُبْحَانَ اللَّهِ (33)، وَالحَمْدُ لِلَّهِ (33)، وَاللَّهُ أَكْبَرُ (33)، وَتَمَامُ المِائَةِ: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (597) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": 33,
+      "occasion_ar": "دبر كل صلاة مكتوبة",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 607001,
+      "category_slug": "quranic_duas",
+      "text_ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      "source_ar": "القرآن الكريم — سورة البقرة (آية 201)",
+      "takhrij_ar": "سورة البقرة: 201، وكان أكثر دعاء النبي ﷺ (البخاري 6389).",
+      "hadith_grade_ar": "آية قرآنية",
+      "repeat_count": null,
+      "occasion_ar": "دعاء جامع في كل وقت",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 607002,
+      "category_slug": "quranic_duas",
+      "text_ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ",
+      "source_ar": "القرآن الكريم — سورة آل عمران (آية 8)",
+      "takhrij_ar": "سورة آل عمران: 8.",
+      "hadith_grade_ar": "آية قرآنية",
+      "repeat_count": null,
+      "occasion_ar": "سؤال الثبات على الهداية",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 607003,
+      "category_slug": "quranic_duas",
+      "text_ar": "رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي",
+      "source_ar": "القرآن الكريم — سورة طه (آية 25–26)",
+      "takhrij_ar": "سورة طه: 25–26.",
+      "hadith_grade_ar": "آية قرآنية",
+      "repeat_count": null,
+      "occasion_ar": "طلب انشراح الصدر وتيسير الأمر",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 607004,
+      "category_slug": "quranic_duas",
+      "text_ar": "رَبِّ زِدْنِي عِلْمًا",
+      "source_ar": "القرآن الكريم — سورة طه (آية 114)",
+      "takhrij_ar": "سورة طه: 114.",
+      "hadith_grade_ar": "آية قرآنية",
+      "repeat_count": null,
+      "occasion_ar": "سؤال زيادة العلم النافع",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 608001,
+      "category_slug": "prophetic_duas",
+      "text_ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الهُدَى وَالتُّقَى وَالعَفَافَ وَالغِنَى.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (2721) من حديث ابن مسعود رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": null,
+      "occasion_ar": "دعاء نبوي جامع",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 608002,
+      "category_slug": "prophetic_duas",
+      "text_ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الهَمِّ وَالحَزَنِ، وَالعَجْزِ وَالكَسَلِ، وَالبُخْلِ وَالجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ.",
+      "source_ar": "صحيح البخاري",
+      "takhrij_ar": "أخرجه البخاري (6369) من حديث أنس بن مالك رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (رواه البخاري)",
+      "repeat_count": null,
+      "occasion_ar": "عند الهم والكرب",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 608003,
+      "category_slug": "prophetic_duas",
+      "text_ar": "اللَّهُمَّ مُصَرِّفَ القُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ.",
+      "source_ar": "صحيح مسلم",
+      "takhrij_ar": "أخرجه مسلم (2654) من حديث عبد الله بن عمرو رضي الله عنهما.",
+      "hadith_grade_ar": "صحيح (رواه مسلم)",
+      "repeat_count": null,
+      "occasion_ar": "طلب الثبات على الطاعة",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 609001,
+      "category_slug": "general",
+      "text_ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ.",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (6406)، ومسلم (2694) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": null,
+      "occasion_ar": "في كل وقت",
+      "brief_note_ar": "كلمتان خفيفتان على اللسان ثقيلتان في الميزان حبيبتان إلى الرحمن.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 609002,
+      "category_slug": "general",
+      "text_ar": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (4205)، ومسلم (2704) من حديث أبي موسى الأشعري رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": null,
+      "occasion_ar": "في كل وقت",
+      "brief_note_ar": "كنز من كنوز الجنة.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 609003,
+      "category_slug": "general",
+      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (3293)، ومسلم (2691) من حديث أبي هريرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": 100,
+      "occasion_ar": "في اليوم",
+      "brief_note_ar": "ثبت فضل قولها مائة مرة في يوم.",
+      "source_code": "adhkar_primary_sunnah_pd"
+    },
+    {
+      "id": 609004,
+      "category_slug": "general",
+      "text_ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ.",
+      "source_ar": "صحيح البخاري وصحيح مسلم",
+      "takhrij_ar": "أخرجه البخاري (3370)، ومسلم (406) من حديث كعب بن عجرة رضي الله عنه.",
+      "hadith_grade_ar": "صحيح (متفق عليه)",
+      "repeat_count": null,
+      "occasion_ar": "الصلاة على النبي ﷺ",
+      "brief_note_ar": null,
+      "source_code": "adhkar_primary_sunnah_pd"
+    }
+  ],
+  "islamic_topics": [
+    {
+      "id": 1,
+      "slug": "patience",
+      "name_ar": "الصبر",
+      "name_en": "Patience",
+      "icon": "hourglass_bottom",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "tawakkul",
+      "name_ar": "التوكل والإخلاص",
+      "name_en": "Reliance & Sincerity",
+      "icon": "favorite",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "mercy",
+      "name_ar": "الرحمة والتيسير",
+      "name_en": "Mercy & Ease",
+      "icon": "volunteer_activism",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "knowledge",
+      "name_ar": "العلم",
+      "name_en": "Knowledge",
+      "icon": "school",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "slug": "character",
+      "name_ar": "الأخلاق",
+      "name_en": "Character",
+      "icon": "handshake",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "slug": "optimism",
+      "name_ar": "التفاؤل والفرج",
+      "name_en": "Optimism & Relief",
+      "icon": "wb_sunny",
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "slug": "ihsan",
+      "name_ar": "الإحسان",
+      "name_en": "Excellence (Ihsan)",
+      "icon": "auto_awesome",
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "slug": "parents",
+      "name_ar": "بر الوالدين",
+      "name_en": "Honoring Parents",
+      "icon": "family_restroom",
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "slug": "provision",
+      "name_ar": "الرزق",
+      "name_en": "Provision",
+      "icon": "spa",
+      "sort_order": 9
+    },
+    {
+      "id": 10,
+      "slug": "righteous_work",
+      "name_ar": "العمل الصالح",
+      "name_en": "Righteous Work",
+      "icon": "work_outline",
+      "sort_order": 10
+    },
+    {
+      "id": 11,
+      "slug": "justice",
+      "name_ar": "العدل",
+      "name_en": "Justice",
+      "icon": "balance",
+      "sort_order": 11
+    },
+    {
+      "id": 12,
+      "slug": "truthfulness",
+      "name_ar": "الصدق والهداية",
+      "name_en": "Truth & Guidance",
+      "icon": "explore",
+      "sort_order": 12
+    }
+  ],
+  "thematic_links": [
+    {
+      "id": 700001,
+      "topic_slug": "patience",
+      "verse_id": 94005,
+      "target_type": "wisdom",
+      "target_id": 500002,
+      "relation_reason_ar": "يرتبط بمعنى الآية في أن الصبر والثبات هما السبيل لتحصيل اليسر والفرج مع الشدة.",
+      "relation_reason_en": "Connects to the Ayah's promise of ease alongside hardship through steadfast patience.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700002,
+      "topic_slug": "patience",
+      "verse_id": 94005,
+      "target_type": "wisdom",
+      "target_id": 500014,
+      "relation_reason_ar": "يبيّن مراتب الصبر التي تثمر الطمأنينة واليقين بوعد الله باليسر.",
+      "relation_reason_en": "Clarifies the dimensions of patience that anchor certainty in God's promise of relief.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700003,
+      "topic_slug": "optimism",
+      "verse_id": 94005,
+      "target_type": "hadith",
+      "target_id": 100069,
+      "relation_reason_ar": "يجتمع مع الآية في منهج التيسير والتبشير وبث الأمل بدل التعسير واليأس.",
+      "relation_reason_en": "Aligns with the Ayah's spirit of ease, glad tidings, and optimism over despair.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700004,
+      "topic_slug": "tawakkul",
+      "verse_id": 1005,
+      "target_type": "wisdom",
+      "target_id": 500011,
+      "relation_reason_ar": "أورده ابن القيم في سياق شرح هذه الآية الكريمة بياناً للجمع بين العبادة والاستعانة والتوكل.",
+      "relation_reason_en": "Written by Ibn al-Qayyim in direct reflection on this Ayah, uniting worship and reliance on God.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700005,
+      "topic_slug": "tawakkul",
+      "verse_id": 1005,
+      "target_type": "wisdom",
+      "target_id": 500008,
+      "relation_reason_ar": "يرتبط بشطر (إياك نعبد) في وجوب تجريد العمل لله وحده بعيداً عن الرياء.",
+      "relation_reason_en": "Relates to sincere devotion ('You alone we worship') free from ostentation.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700006,
+      "topic_slug": "tawakkul",
+      "verse_id": 1005,
+      "target_type": "hadith",
+      "target_id": 100001,
+      "relation_reason_ar": "يؤكد أن قبول العبادة في (إياك نعبد) أساسه إخلاص النية لله تعالى.",
+      "relation_reason_en": "Affirms that sincere intention is the foundation of worship expressed in the Ayah.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700007,
+      "topic_slug": "righteous_work",
+      "verse_id": 103003,
+      "target_type": "wisdom",
+      "target_id": 500006,
+      "relation_reason_ar": "يرتبط بقَسَم السورة بالعصر واغتنام العمر في الإيمان والعمل الصالح قبل فوات الوقت.",
+      "relation_reason_en": "Reflects the Surah's oath by time and investing one's fleeting days in righteous deeds.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700008,
+      "topic_slug": "righteous_work",
+      "verse_id": 103003,
+      "target_type": "wisdom",
+      "target_id": 500004,
+      "relation_reason_ar": "يوافق معنى الآية في المسارعة إلى العمل الصالح قبل انقضاء الدنيا.",
+      "relation_reason_en": "Matches the Ayah's call to righteous action while time remains.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700009,
+      "topic_slug": "righteous_work",
+      "verse_id": 103003,
+      "target_type": "wisdom",
+      "target_id": 500001,
+      "relation_reason_ar": "يجتمع مع التواصي بالحق والصبر في محاسبة النفس وتقويم العمل.",
+      "relation_reason_en": "Connects self-accountability with the Ayah's call to truth, patience, and good deeds.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700010,
+      "topic_slug": "patience",
+      "verse_id": 103003,
+      "target_type": "quran",
+      "target_id": 94005,
+      "relation_reason_ar": "تتلاقى الآيتان في الجمع بين التواصي بالصبر والبشارة باليسر مع العسر.",
+      "relation_reason_en": "Both Ayat unite perseverance in patience with divine reassurance of ease.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700011,
+      "topic_slug": "mercy",
+      "verse_id": 2286,
+      "target_type": "wisdom",
+      "target_id": 500012,
+      "relation_reason_ar": "يبين أن أصل التشريع مبني على الرحمة والحكمة ورفع الحرج كما تقرر الآية.",
+      "relation_reason_en": "Highlights that sacred law rests on mercy and wisdom, echoing the Ayah's relief of burden.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700012,
+      "topic_slug": "mercy",
+      "verse_id": 2286,
+      "target_type": "hadith",
+      "target_id": 100069,
+      "relation_reason_ar": "يتوافق مع رفع المشقة وعدم التكليف فوق الطاقة في الآية الكريمة.",
+      "relation_reason_en": "Echoes the Ayah's principle of ease and not burdening beyond capacity.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700013,
+      "topic_slug": "mercy",
+      "verse_id": 1002,
+      "target_type": "hadith",
+      "target_id": 106013,
+      "relation_reason_ar": "يرتبط بثناء العبد على رب العالمين برحمته ووجوب التحلي بالرحمة مع الخلق.",
+      "relation_reason_en": "Connects praising the Lord of all worlds with extending mercy to all people.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700014,
+      "topic_slug": "truthfulness",
+      "verse_id": 1006,
+      "target_type": "wisdom",
+      "target_id": 500009,
+      "relation_reason_ar": "يرتبط بسؤال الهداية إلى الصراط المستقيم في أن العلم النافع هو ما يهدي للعمل الصالح.",
+      "relation_reason_en": "Relates seeking the straight path to beneficial knowledge that guides righteous action.",
+      "review_status": "verified"
+    },
+    {
+      "id": 700015,
+      "topic_slug": "truthfulness",
+      "verse_id": 1006,
+      "target_type": "wisdom",
+      "target_id": 500005,
+      "relation_reason_ar": "يؤكد أن ثمرة الهداية والعلم هي خشية الله والاستقامة على أمره.",
+      "relation_reason_en": "Affirms that true guidance and knowledge bear fruit in reverence and uprightness.",
+      "review_status": "verified"
+    }
+  ]
+}

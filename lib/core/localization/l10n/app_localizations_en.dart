@@ -370,4 +370,337 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyDescription =>
       'No account required. Favorites, history, and personal quotes are stored strictly on your device with zero tracking or external servers.';
+
+  @override
+  String get islamicLibraryTitle => 'Islamic Library';
+
+  @override
+  String get islamicLibrarySubtitle =>
+      'Offline Holy Quran, Tafsir & verified classical sources';
+
+  @override
+  String get islamicLibraryCardAction => 'Open Library';
+
+  @override
+  String get quranSectionTitle => 'Holy Quran';
+
+  @override
+  String get quranSectionSubtitle =>
+      'Browse Surahs in Uthmani script with Tafsir & search';
+
+  @override
+  String get tafsirSectionTitle => 'Quran Tafsir';
+
+  @override
+  String get tafsirSectionSubtitle =>
+      'Verified commentary sources strictly separated from Ayat';
+
+  @override
+  String get hadithSectionTitle => 'Prophetic Hadith';
+
+  @override
+  String get wisdomSectionTitle => 'Islamic Wisdom';
+
+  @override
+  String get adhkarSectionTitle => 'Adhkar & Duas';
+
+  @override
+  String get comingInNextPhase => 'Coming in next phase';
+
+  @override
+  String get quranSurahsTitle => 'Surahs of the Holy Quran';
+
+  @override
+  String get quranSearchHint => 'Search by Surah name or Quranic text...';
+
+  @override
+  String get filterAllSurahs => 'All';
+
+  @override
+  String get filterAvailableSurahs => 'Available to Read';
+
+  @override
+  String get filterMeccan => 'Meccan';
+
+  @override
+  String get filterMedinan => 'Medinan';
+
+  @override
+  String get revelationMeccan => 'Meccan';
+
+  @override
+  String get revelationMedinan => 'Medinan';
+
+  @override
+  String get revelationDisputed => 'Disputed';
+
+  @override
+  String get ayahCountLabel => 'Ayat';
+
+  @override
+  String get versesAvailableLabel => 'available';
+
+  @override
+  String get partialCorpusBannerTitle => 'Quran Content Completeness Notice';
+
+  @override
+  String get partialCorpusBannerBody =>
+      'This initial offline edition includes 59 verified Uthmani verses out of 6,236. Missing verses are never fabricated and can be imported cleanly from an official verified dataset.';
+
+  @override
+  String get surahNotYetImportedTitle =>
+      'Verses for this Surah are not imported yet';
+
+  @override
+  String get surahNotYetImportedBody =>
+      'Only official Surah metadata is registered so far. To preserve scriptural integrity, no verses are generated or simulated prior to importing an official verified Quran file.';
+
+  @override
+  String get surahPartialBanner =>
+      'Only selected verified Ayat from this Surah are currently bundled. Each Ayah displays its true verse number transparently.';
+
+  @override
+  String get jumpToAyahTitle => 'Jump to Ayah';
+
+  @override
+  String get jumpToAyahAction => 'Go';
+
+  @override
+  String get ayahNotAvailableInSurah =>
+      'That Ayah is not bundled in this initial edition yet.';
+
+  @override
+  String get previousSurah => 'Previous Surah';
+
+  @override
+  String get nextSurah => 'Next Surah';
+
+  @override
+  String get previousAyah => 'Previous Ayah';
+
+  @override
+  String get nextAyah => 'Next Ayah';
+
+  @override
+  String get ayahDetailsTitle => 'Ayah Details';
+
+  @override
+  String get tafsirSelectionTitle => 'Select Tafsir Source';
+
+  @override
+  String get tafsirDetailsTitle => 'Ayah Tafsir';
+
+  @override
+  String get readTafsirAction => 'Tafsir';
+
+  @override
+  String get chooseTafsirSource => 'Tafsir Source';
+
+  @override
+  String get tafsirSummaryBadge =>
+      'Verified Concise Summary (Not full book text)';
+
+  @override
+  String get tafsirOriginalBadge => 'Verified Original Tafsir';
+
+  @override
+  String get tafsirSummaryDisclaimer =>
+      'Attribution Notice: This entry is a concise summary based on the cited Tafsir work, not the full verbatim text of the original book.';
+
+  @override
+  String get noTafsirForAyahTitle =>
+      'No Tafsir entry recorded for this Ayah yet';
+
+  @override
+  String get noTafsirForAyahBody =>
+      'Tafsir for this Ayah has not been imported yet. Explanations are never auto-generated.';
+
+  @override
+  String get shareAyahAsImage => 'Ayah Image';
+
+  @override
+  String get savedAyatSection => 'Saved Ayat';
+
+  @override
+  String get recentReadingSection => 'Recently Read';
+
+  @override
+  String get quranSearchResultsTitle => 'Quran Search Results';
+
+  @override
+  String get noQuranSearchResults =>
+      'No matching verses found in the currently bundled Ayat.';
+
+  @override
+  String get juzLabel => 'Juz';
+
+  @override
+  String get pageLabel => 'Page';
+
+  @override
+  String get uthmaniScriptLabel => 'Original Uthmani Script';
+
+  @override
+  String get activeSourceBadge => 'Active';
+
+  @override
+  String get unifiedDiscoverySectionTitle => 'Discover Across All Sections';
+
+  @override
+  String get sectionAllRandom => 'All (Random)';
+
+  @override
+  String get sectionQuranTafsir => 'Quran & Tafsir';
+
+  @override
+  String get sectionQuranLinked => 'Ayah + Tafsir + Quote';
+
+  @override
+  String get sectionHadith => 'Prophetic Hadith';
+
+  @override
+  String get sectionIslamicWisdom => 'Islamic Wisdom';
+
+  @override
+  String get sectionAdhkar => 'Adhkar & Duas';
+
+  @override
+  String get sectionGeneralQuotes => 'Quotely Quotes';
+
+  @override
+  String get sectionThematicBundle => 'Thematic Bundle';
+
+  @override
+  String get anotherContentAction => 'More Content';
+
+  @override
+  String get anotherAyahAction => 'Another Ayah';
+
+  @override
+  String get anotherQuoteAction => 'Another Quote';
+
+  @override
+  String get anotherTafsirAction => 'Another Tafsir';
+
+  @override
+  String get modeAyahTafsir => 'Ayah + Tafsir';
+
+  @override
+  String get modeAyahQuote => 'Ayah + Quote';
+
+  @override
+  String get modeAyahTafsirQuote => 'Ayah + Tafsir + Quote';
+
+  @override
+  String get modeQuoteAyah => 'Quote + Ayah';
+
+  @override
+  String get modeRandomDiscover => 'Random Discover';
+
+  @override
+  String get relatedQuoteHeading => 'Verified Quote Related in Meaning';
+
+  @override
+  String get relationReasonLabel => 'Why it relates';
+
+  @override
+  String get humanQuoteDisclaimer =>
+      'Editorially verified saying — not scripture';
+
+  @override
+  String get additionalRelatedHeading => 'More Related in This Topic';
+
+  @override
+  String get saveShareScopeTitle => 'Choose Save or Share Scope';
+
+  @override
+  String get scopeAyahOnly => 'Ayah only';
+
+  @override
+  String get scopeAyahAndTafsir => 'Ayah with Tafsir';
+
+  @override
+  String get scopeAyahAndQuote => 'Ayah with Related Quote';
+
+  @override
+  String get scopeAllTogether => 'Ayah, Tafsir & Related Quote together';
+
+  @override
+  String get dailyReflectionBadge => 'Daily Ayah & Tafsir';
+
+  @override
+  String get hadithGradeLabel => 'Grade';
+
+  @override
+  String get hadithUnverifiedGrade => 'Grade not verified';
+
+  @override
+  String get dhikrRepeatLabel => 'Established Count';
+
+  @override
+  String get inlineTafsirHeading => 'Tafsir';
+
+  @override
+  String get noInlineTafsirNotice =>
+      'No verified Tafsir is recorded for this Ayah yet.';
+
+  @override
+  String get hadithLibrarySubtitle =>
+      'Browse graded Hadiths with Arabic/English text & explanations';
+
+  @override
+  String get hadithSearchHint =>
+      'Search Hadith text, title, narrator, or takhrij...';
+
+  @override
+  String get hadithFilterAllBooks => 'All Books';
+
+  @override
+  String get hadithFilterAllGrades => 'All Grades';
+
+  @override
+  String get hadithFilterSahih => 'Sahih (Authentic)';
+
+  @override
+  String get hadithFilterHasan => 'Hasan (Sound)';
+
+  @override
+  String get hadithFilterFavorites => 'Saved';
+
+  @override
+  String get hadithNarratorLabel => 'Narrator';
+
+  @override
+  String get hadithTakhrijLabel => 'Takhrij & Attribution';
+
+  @override
+  String get hadithExplanationLabel => 'Explanation';
+
+  @override
+  String get hadithDetailsTitle => 'Hadith Details';
+
+  @override
+  String get hadithBilingualLabel => 'AR + EN';
+
+  @override
+  String get hadithNoResultsTitle => 'No matching Hadiths found';
+
+  @override
+  String get hadithNoResultsSubtitle =>
+      'Try another Arabic or English keyword or clear filters.';
+
+  @override
+  String get wisdomVerifiedPrimary => 'Verified Primary Source';
+
+  @override
+  String get wisdomAttributedCited => 'Attributed (Cited Reference)';
+
+  @override
+  String get searchLanguageFilterAll => 'All Languages';
+
+  @override
+  String get searchLanguageFilterHindi => 'हिन्दी (Hindi)';
+
+  @override
+  String get availableInDiscoveryBadge => 'Active in Discovery';
 }

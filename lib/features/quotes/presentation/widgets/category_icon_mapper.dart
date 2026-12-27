@@ -18,6 +18,10 @@ IconData iconForCategory(String iconKey) {
     'favorite' => Icons.favorite_outline_rounded,
     'shield' => Icons.shield_outlined,
     'hourglass_empty' => Icons.hourglass_empty_rounded,
+    'balance' => Icons.balance_outlined,
+    'self_improvement' => Icons.self_improvement_outlined,
+    'history_edu' => Icons.history_edu_outlined,
+    'format_quote' => Icons.format_quote_rounded,
     _ => Icons.format_quote_rounded,
   };
 }

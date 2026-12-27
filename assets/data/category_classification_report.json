@@ -1,0 +1,37 @@
+{
+  "total_quotes": 5583,
+  "total_categories": 19,
+  "multi_label_quotes": 2498,
+  "empty_categories": [],
+  "assignment_methods": {
+    "editorial_fallback": 1898,
+    "semantic_rules": 5075,
+    "editorial_primary": 695,
+    "author_work_context": 1536
+  },
+  "review_statuses": {
+    "needs_review": 1898,
+    "approved": 7306
+  },
+  "category_link_counts": {
+    "life": 1078,
+    "wisdom": 1046,
+    "philosophy": 1001,
+    "love": 580,
+    "motivation": 562,
+    "literature": 562,
+    "success": 536,
+    "creativity": 487,
+    "friendship": 416,
+    "science": 415,
+    "ethics": 412,
+    "leadership": 379,
+    "education": 360,
+    "poetry": 317,
+    "spirituality": 282,
+    "courage": 263,
+    "happiness": 218,
+    "history": 200,
+    "patience": 90
+  }
+}

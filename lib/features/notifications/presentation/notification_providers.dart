@@ -84,12 +84,19 @@ class NotificationSettingsNotifier extends StateNotifier<NotificationSettings> {
   }
 
   /// Reschedules the daily notification if enabled and either timezone or
-  /// language changed.
+  /// language changed, or disables cleanly if OS permission was revoked.
   Future<void> syncIfNeeded({
     required String languageCode,
     bool forceLanguageRefresh = false,
   }) async {
     if (!state.enabled) return;
+    final allowed = await _scheduler.areNotificationsEnabled();
+    if (!allowed) {
+      await _scheduler.cancelDaily();
+      state = state.copyWith(enabled: false);
+      await _prefs.setBool(_keyEnabled, false);
+      return;
+    }
     final currentTz = await _scheduler.getCurrentTimezone();
     if (forceLanguageRefresh || currentTz != state.lastTimezone) {
       await _scheduler.scheduleDaily(
@@ -100,6 +107,14 @@ class NotificationSettingsNotifier extends StateNotifier<NotificationSettings> {
       state = state.copyWith(lastTimezone: currentTz);
       await _prefs.setString(_keyTimezone, currentTz);
     }
+  }
+
+  /// Sends an immediate local test notification if permission is granted.
+  Future<bool> sendTestNotification({required String languageCode}) async {
+    final granted = await _scheduler.requestPermission();
+    if (!granted) return false;
+    await _scheduler.showTestNotification(languageCode: languageCode);
+    return true;
   }
 }
 

@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quotely/app/app.dart';
 import 'package:quotely/core/database/app_database.dart';
 import 'package:quotely/core/database/database_providers.dart';
+import 'package:quotely/core/database/islamic/islamic_database.dart';
+import 'package:quotely/core/database/islamic/islamic_database_providers.dart';
 import 'package:quotely/features/settings/presentation/settings_providers.dart';
 import 'package:quotely/features/sharing/data/quote_share_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,12 +22,14 @@ class _NoopShareService extends QuoteShareService {
 
 void main() {
   late AppDatabase db;
+  late IslamicDatabase islamicDb;
   late SharedPreferences prefs;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     db = AppDatabase(NativeDatabase.memory());
+    islamicDb = IslamicDatabase(NativeDatabase.memory());
 
     final licId = await db
         .into(db.licenses)
@@ -91,6 +95,7 @@ void main() {
   });
 
   tearDown(() async {
+    await islamicDb.close();
     await db.close();
   });
 
@@ -99,6 +104,7 @@ void main() {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(db),
+        islamicDatabaseProvider.overrideWithValue(islamicDb),
         quoteShareServiceProvider.overrideWithValue(_NoopShareService()),
       ],
       child: const QuotelyApp(),

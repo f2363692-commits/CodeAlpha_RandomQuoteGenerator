@@ -30,6 +30,7 @@ QuoteWithDetails _stubQuote(int id, {String? ar, String? en}) {
       origin: 'editorial',
       searchTextAr: '',
       searchTextEn: '',
+      searchTextHi: '',
       createdAt: DateTime(2026),
     ),
     author: const Author(id: 1, nameAr: 'مؤلف', nameEn: 'Author'),
@@ -39,6 +40,7 @@ QuoteWithDetails _stubQuote(int id, {String? ar, String? en}) {
       nameAr: 'الحكمة',
       nameEn: 'Wisdom',
       icon: 'auto_awesome',
+      isActive: true,
       sortOrder: 4,
     ),
     license: const License(
